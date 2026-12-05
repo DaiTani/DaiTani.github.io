@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="baidu-site-verification" content="codeva-C8OslLkAbZ" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="keywords" content="生物信息学, 发酵工程, 智能体, AI, Hexo, Python, 技术笔记, 戴谭宇, YZDR">
+    <meta name="description" content="12 月 3 日 DeepSeek 发布《AI 系统性风险管理政策摘要》，第一次为开放权重划出 L1/L2/L3 三级红线闸门；而 12 月 1 日 Amazon Ergo（1.1T MoE）和 12 月 4 日 Qwen4-35B-A3B 相继把前沿规模的权重摆上 Hugging Face。开放与收口在同一周同时发生，这不是开源的终结，而是&#34;开放&#34;第一次有了分级准入制度。">
+    <meta name="author" content="YZDR">
+    
+    <title>
+        
+            AI杂谈 | 权重不再一刀切：2026 年 12 月开放权重的三级闸门与万亿参数入场 |
+        
+        YZDR&#39;s Blog
+    </title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="YZDR&#39;s Blog" />
+    <meta property="og:title" content="AI杂谈 | 权重不再一刀切：2026 年 12 月开放权重的三级闸门与万亿参数入场" />
+    <meta property="og:description" content="12 月 3 日 DeepSeek 发布《AI 系统性风险管理政策摘要》，第一次为开放权重划出 L1/L2/L3 三级红线闸门；而 12 月 1 日 Amazon Ergo（1.1T MoE）和 12 月 4 日 Qwen4-35B-A3B 相继把前沿规模的权重摆上 Hugging Face。开放与收口在同一周同时发生，这不是开源的终结，而是&#34;开放&#34;第一次有了分级准入制度。" />
+    <meta property="og:url" content="https://daitanyu.top" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AI杂谈 | 权重不再一刀切：2026 年 12 月开放权重的三级闸门与万亿参数入场" />
+    <meta name="twitter:description" content="12 月 3 日 DeepSeek 发布《AI 系统性风险管理政策摘要》，第一次为开放权重划出 L1/L2/L3 三级红线闸门；而 12 月 1 日 Amazon Ergo（1.1T MoE）和 12 月 4 日 Qwen4-35B-A3B 相继把前沿规模的权重摆上 Hugging Face。开放与收口在同一周同时发生，这不是开源的终结，而是&#34;开放&#34;第一次有了分级准入制度。" />
+    <link rel="alternate" type="application/atom+xml" title="YZDR&#39;s Blog" href="/atom.xml" />
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+        <link rel="shortcut icon" href="/images/title.ico">
+    
+    
+<link rel="stylesheet" href="/font/css/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/regular.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/solid.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/brands.min.css">
+
+    
+        
+            
+                
+<link rel="stylesheet" href="/css/custom.css">
+
+            
+        
+    
+    <script class="keep-theme-configurations">
+    const KEEP = window.KEEP || {}
+    KEEP.hexo_config = {"hostname":"daitanyu.top","root":"/","language":"zh-CN","path":"search.json"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#d35400","title":"YZDR's Blog","author":"YZDR","avatar":"/images/touxiang.jpg","logo":"/images/touxiang.jpg","favicon":"/images/title.ico"},"menu":{"home":"/                        || fa-solid fa-home","article":{"icon":"fa-solid fa-newspaper","children":[{"archives":"/archives          || fa-solid fa-box-archive"},{"tags":"/tags                  || fa-solid fa-tags"},{"categories":"/categories      || fa-solid fa-layer-group"}]},"me":{"icon":"fa-solid fa-user","children":[{"about":"/about || fa-solid fa-user-graduate"},{"links":"/links || fa-solid fa-link"}]},"emini":"https://gemini.google.com || fa-brands fa-google"},"first_screen":{"enable":true,"background_img":"/images/bg_light.jpg","background_img_dark":"/images/bg_dark.svg","description":"Keep writing and Keep loving.","hitokoto":true},"social_contact":{"enable":true,"links":{"github":"https://github.com/DaiTani","weixin":"img | /images/wechat.png","qq":"img | /images/qq.png","zhihu":"https://www.zhihu.com/people/wei-zhi-de-tian-cai","x":"https://x.com/T0nkJam","email":"2425476264@qq.com","bilibili":"https://space.bilibili.com/101675377"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":true},"home":{"announcement":null,"category":false,"tag":true,"post_datetime":"updated   || fa-solid fa-star"},"post":{"author_badge":{"enable":true,"level_badge":true,"custom_badge":["One","Two","Three"]},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":false,"share":true,"reward":{"enable":false,"img_link":null,"text":null,"icon":null}},"img_align":"center","code_block":{"tools":{"enable":true,"style":"default"},"highlight_theme":"obsidian"},"toc":{"enable":true,"number":true,"expand_all":false,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":true},"comment":{"enable":true,"use":"waline","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.39"},"waline":{"server_url":"https://comment.daitanyu.top","reaction":false,"version":"2.15.8"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":false},"cdn":{"enable":false,"provider":"cdnjs"},"pjax":{"enable":false},"footer":{"since":2026,"word_count":true,"site_deploy":{"enable":false,"provider":"aliyun","url":null},"record":{"enable":true,"list":[{"code":"湘ICP备2026001287号","link":"https://beian.miit.gov.cn/"},{"code":"湘公网安备43072302000296号","link":"https://beian.mps.gov.cn/#/query/webSearch?code=43072302000296"}]}},"inject":{"enable":true,"css":["/css/custom.css"],"js":[null]},"root":"","source_data":{"links":[{"title":"朋友"},{"name":"Wang Saixin","link":"https://wsx.daitanyu.top/","description":"我の大学舍友","avatar":"https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/img/20260117220256846.jpg?imageSlim"},{"title":"友情链接"},{"name":"Qlu","link":"https://www.qlu.edu.cn","description":"齐鲁工业大学（山东省科学院）官方网页","avatar":"https://favicon.im/www.qlu.edu.cn?larger=true"},{"name":"齐鲁工业大学网络运维","link":"https://wlyw.qlu.edu.cn","description":"校园网络服务与支持","avatar":"https://favicon.im/wlyw.qlu.edu.cn?larger=true"},{"name":"澧县一中","link":"https://www.lxyz.net","description":"湖南省澧县第一中学官方网页","avatar":"https://favicon.im/www.lxyz.net?larger=true"},{"title":"生物信息学"},{"name":"Rosalind","link":"https://rosalind.info/","description":"生物信息练习网站","avatar":"https://favicon.im/rosalind.info?larger=true"},{"name":"Galaxy","link":"https://usegalaxy.org/","description":"基于 Web 的生物信息分析平台，无需编程即可运行流程","avatar":"https://favicon.im/usegalaxy.org?larger=true"},{"name":"Primer3Web","link":"https://primer3.ut.ee/","description":"最经典的 PCR 引物设计在线工具","avatar":"https://favicon.im/primer3.ut.ee?larger=true"},{"name":"Bioconductor","link":"https://www.bioconductor.org/","description":"基于 R 语言的开源生物信息软件包集合","avatar":"https://favicon.im/www.bioconductor.org?larger=true"},{"name":"BioRender","link":"https://biorender.com/","description":"专业的生物医学绘图工具，生信论文配图神器","avatar":"https://favicon.im/biorender.com?larger=true"},{"name":"Bioinformatics.org","link":"https://www.bioinformatics.org","description":"历史悠久的生物信息学开源社区","avatar":"https://favicon.im/www.bioinformatics.org?larger=true"},{"name":"OMICTOOLS","link":"https://omictools.com","description":"组学分析工具的百科全书","avatar":"https://favicon.im/omictools.com?larger=true"},{"name":"arXiv Quantitative Biology","link":"https://arxiv.org/list/q-bio/new","description":"追踪定量生物学领域最前沿的预印本论文","avatar":"https://favicon.im/arxiv.org?larger=true"},{"title":"核心生物数据库"},{"name":"NCBI","link":"https://www.ncbi.nlm.nih.gov/","description":"美国国家生物技术信息中心","avatar":"https://favicon.im/www.ncbi.nlm.nih.gov?larger=true"},{"name":"UniProt","link":"https://www.uniprot.org/","description":"权威的蛋白质序列和功能信息数据库","avatar":"https://favicon.im/www.uniprot.org?larger=true"},{"name":"PDB (RCSB)","link":"https://www.rcsb.org/","description":"蛋白质及核酸的三维结构数据库","avatar":"https://favicon.im/www.rcsb.org?larger=true"},{"name":"Ensembl","link":"https://www.ensembl.org/","description":"脊椎动物基因组浏览器，包含基因注释和比对","avatar":"https://favicon.im/www.ensembl.org?larger=true"},{"name":"KEGG","link":"https://www.genome.jp/kegg/","description":"京都基因与基因组百科全书，代谢通路图必备","avatar":"https://favicon.im/www.genome.jp?larger=true"},{"name":"TCGA (GDC)","link":"https://portal.gdc.cancer.gov/","description":"癌症基因组图谱，肿瘤生信分析核心数据源","avatar":"https://favicon.im/portal.gdc.cancer.gov?larger=true"},{"name":"EBI (EMBL-EBI)","link":"https://www.ebi.ac.uk/","description":"欧洲生物信息学研究所，欧洲版 NCBI","avatar":"https://favicon.im/www.ebi.ac.uk?larger=true"},{"title":"学术资源"},{"name":"PubMed","link":"https://pubmed.ncbi.nlm.nih.gov/","description":"生物医学领域最全的文献搜索数据库","avatar":"https://favicon.im/pubmed.ncbi.nlm.nih.gov?larger=true"},{"name":"Sci-Hub","link":"https://sci-hub.se/","description":"知识无国界，免费获取学术论文的工具","avatar":"https://favicon.im/sci-hub.se?larger=true"},{"name":"Connected Papers","link":"https://www.connectedpapers.com/","description":"论文引文网络可视化工具，快速了解领域脉络","avatar":"https://favicon.im/www.connectedpapers.com?larger=true"},{"name":"DeepL","link":"https://www.deepl.com/translator","description":"比谷歌翻译更专业的学术论文翻译工具","avatar":"https://favicon.im/www.deepl.com?larger=true"},{"title":"工具"},{"name":"Font Awesome","link":"https://fontawesome.com","description":"世界上最流行的图标库。","avatar":"https://favicon.im/fontawesome.com?larger=true"},{"name":"网站图标获取器","link":"https://favicon.im/zh","description":"即时获取和下载任何网站的图标。","avatar":"https://favicon.im/favicon.im?larger=true"},{"name":"Gemini","link":"https://gemini.google.com/app","description":"Google 旗下 AI 聊天对话工具","avatar":"https://favicon.im/gemini.google.com?larger=true"},{"name":"ChatGPT","link":"https://chat.openai.com/","description":"OpenAI 旗下 AI 聊天对话工具","avatar":"https://favicon.im/openai.com?larger=true"},{"name":"GitHub 镜像站","link":"https://kkgithub.com/","description":"国内极速访问 GitHub 的加速镜像","avatar":"https://favicon.im/github.com?larger=true"},{"name":"Carbon","link":"https://carbon.now.sh/","description":"将你的代码块转换成精美的分享图片","avatar":"https://favicon.im/carbon.now.sh?larger=true"},{"name":"TinyPNG","link":"https://tinypng.com/","description":"智能压缩图片，大幅提升网页加载速度","avatar":"https://favicon.im/tinypng.com?larger=true"},{"name":"Shields.io","link":"https://shields.io/","description":"为你的博客和项目生成精美的 SVG 徽章","avatar":"https://favicon.im/shields.io?larger=true"}],"tools":[{"category":"聊天 AI","anchorId":"JUU4JTgxJThBJUU1JUE0JUE5JTIwQUk0"},{"name":"ChatGPT","link":"https://chat.openai.com/","description":"OpenAI 旗下 AI 聊天对话工具","image":"/images/tools/chatgpt.svg"},{"name":"Gemini","link":"https://gemini.google.com/app","description":"Google 旗下 AI 聊天对话工具","image":"/images/tools/gemini.svg"}]},"version":"4.2.5"}
+    KEEP.language_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"}
+    KEEP.language_code_block = {"copy":"复制代码","copied":"已复制","fold":"折叠代码块","folded":"已折叠"}
+    KEEP.language_copy_copyright = {"copy":"复制版权信息","copied":"已复制","title":"原文标题","author":"原文作者","link":"原文链接"}
+  </script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+        <span class="scroll-progress-bar"></span>
+    
+
+    
+</div>
+
+
+
+<main class="page-container border-box">
+    <!-- home first screen  -->
+    
+
+    <!-- page content -->
+    <div class="page-main-content border-box">
+        <div class="page-main-content-top">
+            
+<header class="header-wrapper">
+
+    <div class="border-box header-content">
+        <div class="left flex-start border-box">
+            
+                <a class="logo-image border-box" href="/">
+                    <img src="/images/touxiang.jpg">
+                </a>
+            
+            <a class="site-name border-box" href="/">
+               YZDR&#39;s Blog
+            </a>
+        </div>
+
+        <div class="right border-box">
+            <div class="pc border-box">
+                <ul class="menu-list border-box">
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/">
+                                
+                                    <i class="menu-text-color menu-icon fa-solid fa-home"></i>
+                                
+                                首页
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box has-sub-menu">
+                            <a class="menu-text-color border-box" href="javascript:void(0);">
+                                
+                                    <i class="menu-text-color menu-icon fa-solid fa-newspaper"></i>
+                                
+                                ARTICLE
+                                
+                                    <i class="menu-text-color collapse-icon fa-solid fa-angle-down"></i>
+                                
+                            </a>
+                            
+                                <ul class="sub-menu-list border-box">
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/archives">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-box-archive"></i>
+                                                
+                                                归档
+                                            </a>
+                                        </li>
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/tags">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-tags"></i>
+                                                
+                                                标签
+                                            </a>
+                                        </li>
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/categories">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-layer-group"></i>
+                                                
+                                                分类
+                                            </a>
+                                        </li>
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box has-sub-menu">
+                            <a class="menu-text-color border-box" href="javascript:void(0);">
+                                
+                                    <i class="menu-text-color menu-icon fa-solid fa-user"></i>
+                                
+                                我的
+                                
+                                    <i class="menu-text-color collapse-icon fa-solid fa-angle-down"></i>
+                                
+                            </a>
+                            
+                                <ul class="sub-menu-list border-box">
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/about">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                                
+                                                关于
+                                            </a>
+                                        </li>
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/links">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-link"></i>
+                                                
+                                                友链
+                                            </a>
+                                        </li>
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" target="_blank" rel="noopener" href="https://gemini.google.com">
+                                
+                                    <i class="menu-text-color menu-icon fa-brands fa-google"></i>
+                                
+                                EMINI
+                                
+                            </a>
+                            
+                        </li>
+                    
+                    
+                        <li class="menu-item search search-popup-trigger">
+                            <i class="menu-text-color fas search fa-search"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="mobile border-box flex-start">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+                
+                <div class="icon-item menu-bar">
+                    <div class="menu-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-drawer">
+        <ul class="drawer-menu-list border-box">
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-solid fa-home"></i>
+                                </span>
+                            
+                            首页
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box has-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="javascript:void(0);">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-solid fa-newspaper"></i>
+                                </span>
+                            
+                            ARTICLE
+                        </a>
+                        
+                            <i class="right-side collapse-icon fa-solid fa-angle-left"></i>
+                        
+                    </label>
+                    
+                        <ul class="drawer-sub-menu-list border-box">
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/archives">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-box-archive"></i>
+                                            </span>
+                                        
+                                        归档
+                                    </a>
+                                </li>
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/tags">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-tags"></i>
+                                            </span>
+                                        
+                                        标签
+                                    </a>
+                                </li>
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/categories">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-layer-group"></i>
+                                            </span>
+                                        
+                                        分类
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box has-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="javascript:void(0);">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-solid fa-user"></i>
+                                </span>
+                            
+                            我的
+                        </a>
+                        
+                            <i class="right-side collapse-icon fa-solid fa-angle-left"></i>
+                        
+                    </label>
+                    
+                        <ul class="drawer-sub-menu-list border-box">
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/about">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                            </span>
+                                        
+                                        关于
+                                    </a>
+                                </li>
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/links">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-link"></i>
+                                            </span>
+                                        
+                                        友链
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" target="_blank" rel="noopener" href="https://gemini.google.com">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-brands fa-google"></i>
+                                </span>
+                            
+                            EMINI
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="page-main-content-middle border-box">
+
+            <div class="main-content border-box">
+                
+
+                    
+<div class="fade-in-down-animation">
+    <div class="post-page-container border-box">
+        <div class="post-content-container border-box">
+            
+
+            <div class="post-content-bottom border-box">
+                
+                    <div class="post-title">
+                        AI杂谈 | 权重不再一刀切：2026 年 12 月开放权重的三级闸门与万亿参数入场
+                    </div>
+                
+
+                
+                    <div class="post-header border-box">
+                        
+                            <div class="avatar-box border-box">
+                                <img src="/images/touxiang.jpg">
+                            </div>
+                        
+                        <div class="info-box">
+                            <div class="author border-box">
+                                <span class="name">YZDR</span>
+                                
+                                    <span class="author-badge">Lv4</span>
+                                
+                            </div>
+                            <div class="meta-info border-box">
+                                
+
+<div class="post-meta-info-container border-box post">
+    <div class="post-meta-info border-box">
+        
+
+        
+            <span class="meta-info-item post-create-date">
+                <i class="icon fa-solid fa-calendar-plus"></i>&nbsp;
+                <span class="datetime">2026-12-05 10:00:00</span>
+            </span>
+
+            
+                <span class="meta-info-item post-update-date">
+                    <i class="icon fa-solid fa-file-pen"></i>&nbsp;
+                    <span class="datetime" data-updated="Sat Dec 05 2026 10:16:13 GMT+0800">2026-12-05 10:16:13</span>
+                </span>
+            
+        
+
+        
+            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+                <ul class="post-category-ul">
+                    
+                            <li class="category-item"><a href="/categories/AI%E6%9D%82%E8%B0%88/">AI杂谈</a></li>
+                        
+                    
+                </ul>
+            </span>
+        
+
+        
+            <span class="post-tag meta-info-item border-box">
+                <ul class="post-tag-ul">
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/AI/">AI</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/AI-Agent/">AI Agent</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%A8%A1%E5%9E%8B%E6%B2%BB%E7%90%86/">模型治理</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/AI%E5%AE%89%E5%85%A8%E4%B8%8E%E4%BC%A6%E7%90%86/">AI安全与伦理</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E5%BC%80%E6%BA%90%E6%9D%83%E9%87%8D/">开源权重</a></li>
+                        
+                    
+                </ul>
+            </span>
+        
+
+        
+        
+            <span class="meta-info-item post-wordcount">
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>3.6k 字</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-min2read">
+                <i class="icon fas fa-clock"></i>&nbsp;<span>13 分钟</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-pv">
+                <i class="icon fas fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+            </span>
+        
+    </div>
+
+    
+</div>
+
+                            </div>
+                        </div>
+                    </div>
+                
+
+                <div class="post-content keep-markdown-body ">
+                    
+
+                    
+                         <p>过去两年，关于”模型开不开源”的争论一直很粗糙：一边说开源是生态的地基，一万个独立开发者靠它建起了自己的护城河；另一边说前沿能力一旦开源就再也收不回来，能力扩散的速度远超治理能力。</p>
+<p>2026 年 12 月的第一周，这套二元对立终于被一份文件打破了。</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/ow261205-01-code-screen.jpg"  alt="代码编辑器中的源码：权重一旦可下载，研究者就能复现、审计、改造（图片来源：Unsplash）"></p>
+<p><em>图：当权重可以自由下载，模型的”行为”第一次成为可以被第三方审计的公共对象（图片来源：Unsplash）</em></p>
+<h2 id="一、三天之内，一个悖论式的现实"><a href="#一、三天之内，一个悖论式的现实" class="headerlink" title="一、三天之内，一个悖论式的现实"></a>一、三天之内，一个悖论式的现实</h2><p><strong>12 月 1 日</strong>，在 AWS re:Invent 2026 的第四天，Amazon  Frontier Model Research 发布了 <strong>Amazon Ergo</strong>——AWS 第一款前沿规模的开放权重模型。规格相当硬：MoE 架构，<strong>1.1 万亿总参数、每 token 激活 550 亿</strong>，256 个路由专家中每 token 激活 8 个外加 1 个共享专家，<strong>100 万 token 上下文</strong>，最大输出 128K，MXFP4 原生精度权重体积约 626 GB，支持 SGLang 与 vLLM 首发兼容。价格也压得很低：Bedrock 上每百万输入 token 1 美元、输出 3 美元，官方给出的输出速度是每秒 400+ token（Trainium3SR 预览模式下最高可达 2200 token&#x2F;s）。它是纯文本模型，永远开启推理，且在 AWS 自己的对比中于七个编码基准里的七个上位居美国开放权重模型第一。</p>
+<p><strong>12 月 3 日</strong>，DeepSeek 在官网发布《AI 系统性风险管理政策摘要》（DeepSeek AI Systemic Risk Management Policy Summary），Reuters、Bloomberg 均当日报道。这份文件第一次写明：对于最强的一批模型，<strong>开放权重发布可能不予进行</strong>，除非红线分析能得出一个”内部留档的安全余量”。文件把模型分入 L1&#x2F;L2&#x2F;L3 三级，并划出四类系统性风险域：<strong>网络攻击、化学与生物风险、有害操纵、失控（loss of control）</strong>。</p>
+<p><strong>12 月 4 日</strong>，阿里通义千问放出 Qwen4 系列的第一个开放权重模型 <strong>Qwen4-35B-A3B</strong>：Apache-2.0 协议，原生多模态（文本&#x2F;图像&#x2F;视频输入），35B 主参数、每 token 激活约 3B（社区按 Hugging Face 口径统计约 3.8B，含 20.5B 的逐层 n-gram 嵌入表后总量约 56B），<strong>原生 1048576 token 上下文</strong>，256 专家 8 激活加 1 共享，四层中三层的 Gated DeltaNet 线性注意力加上 Qwen Sparse Attention（索引器每次只回看至多 512 组、约 2048 个 token），4bit 量化后需要 20.5~24.7 GB 显存，<strong>一张 24GB 显卡或一台 Mac 就能跑</strong>。同日还有 MiniMax M4：总参数 2.74 万亿、激活 660 亿、100 万上下文、每百万输入 0.80 美元、输出 3.10 美元。</p>
+<p>同一个星期，开放权重阵营一边把万亿参数摆上货架，一边给最前沿的权重装上了闸门。这不是矛盾，这是制度化。</p>
+<h2 id="二、DeepSeek-的三级闸门到底说了什么"><a href="#二、DeepSeek-的三级闸门到底说了什么" class="headerlink" title="二、DeepSeek 的三级闸门到底说了什么"></a>二、DeepSeek 的三级闸门到底说了什么</h2><p>政策最容易被误读成”DeepSeek 不开源了”。恰恰相反，它把”开源”从一个形容词改写成了一个<strong>需要按能力分档申请的状态</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>能力定位（相对参照系）</th>
+<th>发布前置条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>L1</strong></td>
+<td>在某个风险域上低于现有最强开放权重模型</td>
+<td>无闸门，可直接作为服务上线并公开权重</td>
+</tr>
+<tr>
+<td><strong>L2</strong></td>
+<td>与最强开放权重模型相当或更优，但尚未达到全球前沿水平</td>
+<td>需红线分析、明确缓解措施，并经”AI 技术伦理委员会”显式批准；开放权重还须通过<strong>无防护（unguarded）评测</strong>，且可分阶段发布</td>
+</tr>
+<tr>
+<td><strong>L3</strong></td>
+<td>在任一风险域上达到或超过全球前沿参考集</td>
+<td><strong>除非红线分析得出并内部留档了充分的安全余量，否则开放权重发布不得进行</strong></td>
+</tr>
+</tbody></table>
+<p>这里的三个设计细节值得单独拆开看：</p>
+<p><strong>第一，闸门是”能力触发”的，不是”公司意愿”的。</strong> 判据是相对参照系——最强开放权重模型、全球前沿参考集。这让规则看起来可操作，但也立刻带来了可争议处：参照集由谁定义、多久更新一次、更新滞后时怎么办，文件都没有给出具体阈值。</p>
+<p><strong>第二，它区分了”渠道 A”和”渠道 B”。</strong> 权重下载（当前是 MIT 许可）和 DeepSeek 自家的网页&#x2F;API 服务是两套闸门：权重端要求无防护评测，服务端则由公司加装过滤。一个反直觉的后果是——<strong>API 依然可用，只有裸权重可能拿不到</strong>。这在商业上其实更友好：一个不愿意开放 L3 权重的厂商，完全可以把它做成一条纯服务 SKU。</p>
+<p><strong>第三，”不可逆”被写在了台面上。</strong> Concordia AI 的《Open-Weight AI Risk Management Framework》里有句话很冷：风险评估一旦发布便难以回滚，因为这些模型可以被任意修改、脱离监督地使用、不可控地扩散。RAND 的相关研究把这类风险拆成 PE1~PE4 四档评测（无系统级防护下的评估、能否抵抗抹掉模型级防护的修改、选择性能力放大、最坏情况误用的代理测试），并统计了 2025 年到 2026 年 4 月间发布的 37 个开放权重模型家族——<strong>只有 1 个真正完成了 PE1 到 PE4 的全套评测，多数连其中一项都没有满足</strong>。</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/ow261205-02-server-room.jpg"  alt="一排亮着指示灯的服务器机柜：开放权重的第一道现实门槛是&quot;你得有地方跑它&quot;（图片来源：Unsplash）"></p>
+<p><em>图：把 626 GB 的权重跑起来，本身就是一道比下载更贵的门槛（图片来源：Unsplash）</em></p>
+<h2 id="三、许可证，才是真正的变量"><a href="#三、许可证，才是真正的变量" class="headerlink" title="三、许可证，才是真正的变量"></a>三、许可证，才是真正的变量</h2><p>如果只看”开不开”，一定会看错 2026 年 12 月的真实变化。真正在分化的是<strong>许可证</strong>。</p>
+<ul>
+<li><strong>Qwen4-35B-A3B：Apache-2.0。</strong> 这是最”干净”的一种开放——宽松、包含专利授权、可商用、可修改，业内公认是最省心的一档。</li>
+<li><strong>DeepSeek：MIT（现行权重）。</strong> 同样宽松，但它在政策里预告了未来可能出现的例外。</li>
+<li><strong>Amazon Ergo：Amazon Ergo Open-Weights License。</strong> 免费使用、含可接受使用政策，但有一条”模型即服务”条款：<strong>年营收超过 2000 万美元的 MaaS 业务需要单独签署协议</strong>。</li>
+</ul>
+<p>于是出现了一个很有意思的局面：<strong>同一天、同一件事（把前沿权重摆出来），可以被三份完全不同的许可证定义成三种截然不同的”开放”</strong>。Apache-2.0 开放的是模型本身；MIT 开放的是当前这一批模型，未来可能收回；Ergo 开放的是除规模化转售之外的一切。</p>
+<p>这正好解释了为什么 DeepSeek 要写那份文件。在一个”许可证可以随时收紧”的环境里，<strong>唯一稳定的开放承诺是许可证</strong>。AWS 用 2000 万美元的收入门槛给出了一个数字化的答案，DeepSeek 则用三级风险档位给出了一个能力化的答案——两者都在说同一件事：<strong>开放不再是默认状态，而是需要被持续论证的资格</strong>。</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/ow261205-03-chip-macro.jpg"  alt="半导体芯片的微观结构：能力越强，&quot;谁来审计它&quot;就越成为资源问题（图片来源：Unsplash）"></p>
+<p><em>图：算力与权重都在变强，但能独立做红队评测的机构数量并没有同步增长（图片来源：Unsplash）</em></p>
+<h2 id="四、Qwen4-35B-A3B-这类模型，才是开放生态真正的地基"><a href="#四、Qwen4-35B-A3B-这类模型，才是开放生态真正的地基" class="headerlink" title="四、Qwen4-35B-A3B 这类模型，才是开放生态真正的地基"></a>四、Qwen4-35B-A3B 这类模型，才是开放生态真正的地基</h2><p>如果说三级闸门属于”边界叙事”，那 Qwen4-35B-A3B 代表的才是”地基叙事”。</p>
+<p>在 Ergo 那种 1.1T 规模的模型面前，Qwen4 的 35B 看着像小玩具。但对绝大多数真实使用者来说，<strong>35B 激活 3B、单卡可跑、原生 100 万上下文、原生多模态、Apache-2.0</strong> 这一组条件，比”总参数更大”重要得多：</p>
+<ul>
+<li><strong>可复现性</strong>：权重固定在 Hugging Face 与 ModelScope 上，第三方可以完整复现它的行为，而不必依赖厂商在服务端悄悄更新系统提示与预处理。</li>
+<li><strong>可本地化</strong>：4bit 量化后 20.5~24.7 GB 显存，24GB 显卡与 Mac 都能跑，不需要绑定任何云厂商的合约。</li>
+<li><strong>可审计</strong>：拿到权重就能直接做红队、做可解释性研究、做激活层面的探针——这些研究在纯 API 形态下根本做不了。</li>
+<li><strong>可主权化</strong>：对有数据出境顾虑的机构而言，”能在自己机房里跑”本身就是一种合规能力。</li>
+</ul>
+<p>有意思的是，Qwen4-35B-A3B 采用的 Gated DeltaNet 线性注意力 + Qwen Sparse Attention，与同厂的 Qwen3.8-Flash-Next 是同一套架构。这说明<strong>开放权重阵营正在用”架构复用 + 稀疏化”的方式，把长上下文成本曲线往下压</strong>：线性注意力让四层中的三层不随上下文增长而线性增加内存，稀疏注意力则把每次注意力限制在 2048 token 的预算内。上一篇我们刚聊过《稀疏注意力：2026 年，长上下文的成本曲线被谁压平了》，Qwen4 把这条曲线落到了可以放进消费级硬件的位置。</p>
+<h2 id="五、这套新制度，对谁有利，对谁不利"><a href="#五、这套新制度，对谁有利，对谁不利" class="headerlink" title="五、这套新制度，对谁有利，对谁不利"></a>五、这套新制度，对谁有利，对谁不利</h2><p><strong>对研究者</strong>：短期偏负面。开放源码倡议者最直接的担忧是，L3 档位的模糊性会让依赖权重访问的可复现研究”降温”——你想复现的实验，可能再也拿不到那个权重了。RAND 的报告也点出，开放权重模型的可修改性是其价值的来源，也是其风险的来源：同一个权重，微调之后可以安全护栏全失。</p>
+<p><strong>对安全研究</strong>：偏正面。无防护评测（unguarded evaluation）的要求，等于把”在有护栏的环境里表现良好”与”在没有护栏时到底会做什么”区分开来——后者才是真实的攻击者视角。OpenAI 的 GPT-6.2 Cyber 这类专用模型之所以有意义，也正是因为攻击链上的评测不能只做”干净版”。</p>
+<p><strong>对云厂商</strong>：出现了一条新的服务机会。既然 L3 档位可能只给 API 不给权重，那么托管 DeepSeek 权重、并在合同里镜像服务端的可接受使用条款，就成了一门现成的生意。这也让”开放权重”与”闭源 API”之间的边界从技术问题变成了商务问题。</p>
+<p><strong>对普通开发者</strong>：几乎无感。你调用的还是那个 API，变化发生在权重文件有没有被放在那里、以及协议允许你做什么。</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/ow261205-04-dev-desk.jpg"  alt="桌面上运行着代码的笔记本电脑：一张 24GB 显卡就能跑起一个开放权重模型（图片来源：Unsplash）"></p>
+<p><em>图：开放生态的最终受益者，是那些需要读懂、改造并复现模型的人（图片来源：Unsplash）</em></p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/ow261205-05-open-campus.jpg"  alt="自建机房与园区级部署：主权化的&quot;自己跑一套&quot;，正在成为大机构的现实选项（图片来源：Unsplash）"></p>
+<p><em>图：可主权化的部署，让”数据不出机房”从口号变成一个可选项（图片来源：Unsplash）</em></p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/ow261205-06-night-dev.jpg"  alt="昏暗房间中独自编程的开发者：能真正做无防护评测的独立研究者，注定是少数（图片来源：Unsplash）"></p>
+<p><em>图：能真正做无防护评测的独立研究者，注定是少数（图片来源：Unsplash）</em></p>
+<h2 id="六、还没解决的问题"><a href="#六、还没解决的问题" class="headerlink" title="六、还没解决的问题"></a>六、还没解决的问题</h2><p>这份文件留下的问题，和它回答的问题一样重要：</p>
+<ol>
+<li><strong>L1&#x2F;L2&#x2F;L3 的参照集由谁维护、多久更新？</strong> 参照系不透明，等级判定就可争议。</li>
+<li><strong>具体的安全余量是多少？</strong> 文件反复提到”充分的安全余量”，但没有给出任何数字化的门槛，也没有公开评测方法。</li>
+<li><strong>伦理委员会如何运作？</strong> 第三方审计方能否拿到裸权重做 L2&#x2F;L3 签署？分阶段发布的权重如何与 Hugging Face 上的公共镜像并存——毕竟一旦权重被镜像出去，就再也收不回来了。</li>
+<li><strong>未定义的部分是否会变成先例？</strong> 政策只说了”可能不公开”，没说”所有前沿模型都不会公开”；但<strong>能力触发 + 内部自评 + 无外部申诉</strong>这个组合，如果成为行业通用做法，实际效果可能强于条文本身。</li>
+</ol>
+<p>而最后一层，或许是所有讨论中最实际的一点：<strong>开放权重模型的健康度，取决于世界上有多少个有能力做无防护评测的独立机构</strong>。权重放出来只是第一步；如果没有足够的第三方拿着同一套标准去反复检查这些权重，那么无论协议写得多漂亮，开放都只是一次单向的信任交付。</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>2026 年 12 月第一周的这两组新闻放在一起看，勾勒出一幅相当精确的图景：<strong>能力在继续向上走，而开放正在从一种姿态变成一套需要资质、需要审计、需要持续证明的管理制度</strong>。</p>
+<p>Amazon 用 2000 万美元的收入门槛划出了一条商业边界，DeepSeek 用四级风险域和三级能力档位划出了一条安全边界，Qwen 用 Apache-2.0 和一张 24GB 显卡划出了一条普惠边界。三条边界同时存在，恰好说明”开放”这个词已经复杂到不再能用一个布尔值表达。</p>
+<p>对使用者而言，实用建议反而很简单：<strong>需要复现、需要本地、需要审计的，盯住权重和许可证；只想要效果的，盯住 API 和价格；而无论哪一种，都不要假设明年的协议和今天一样</strong>——2026 年 12 月发生的事情恰恰是，协议第一次成了会变的东西。</p>
+<blockquote>
+<p>开放不是把门拆掉，而是决定谁可以进来、进来之后要接受什么检查。2026 年 12 月，这份规则第一次被写了下来。</p>
+<p>—— 写在 2026 年 12 月 5 日</p>
+</blockquote>
+<h2 id="参考来源"><a href="#参考来源" class="headerlink" title="参考来源"></a>参考来源</h2><ul>
+<li>DeepSeek：《AI 系统性风险管理政策摘要》（AI Systemic Risk Management Policy Summary），2026 年 12 月 3 日；Reuters、Bloomberg 报道。</li>
+<li>Amazon News &#x2F; Amazon Bedrock 文档：Amazon Ergo 发布说明与模型卡，2026 年 12 月 1 日，AWS re:Invent 2026。</li>
+<li>Qwen 团队 &#x2F; Hugging Face：《Welcome Qwen 4: Cutting-edge intelligence on-device》与 Qwen4-35B-A3B 模型卡，2026 年 12 月 4 日。</li>
+<li>MarkTechPost：Alibaba Releases Qwen4-35B-A3B，2026 年 12 月 4 日。</li>
+<li>RAND Corporation：<em>Open-Weight AI Models Require Proportional Evaluation Approaches</em>（PEA4886-1）。</li>
+<li>Concordia AI：<em>Open-Weight AI Risk Management Framework</em>，2026 年 9 月。</li>
+<li>AI Release Tracker：2026 年 12 月 1—4 日模型发布记录（MiniMax M4、GPT-6.2 Cyber、Ergo、Qwen4-35B-A3B）。</li>
+</ul>
+<blockquote>
+<p>说明：文中所有厂商性能与价格数据均为各家官方发布口径，未经第三方独立复现。</p>
+</blockquote>
+
+                    
+                </div>
+
+                
+
+                <div class="post-bottom-tags-and-share border-box">
+                    <div>
+                        
+                            <ul class="post-tags-box border-box">
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/AI/">AI</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/AI-Agent/">AI Agent</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E6%A8%A1%E5%9E%8B%E6%B2%BB%E7%90%86/">模型治理</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/AI%E5%AE%89%E5%85%A8%E4%B8%8E%E4%BC%A6%E7%90%86/">AI安全与伦理</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E5%BC%80%E6%BA%90%E6%9D%83%E9%87%8D/">开源权重</a>
+                                    </li>
+                                
+                            </ul>
+                        
+                    </div>
+                    <div>
+                        
+                            <div class="post-share-container border-box">
+    <ul class="share-list-wrap border-box">
+        <li class="qq share-item border-box flex-center tooltip"
+            data-tooltip-content="分享到 QQ"
+        >
+            <i class="fa-brands fa-qq"></i>
+        </li>
+        <li class="wechat share-item border-box flex-center tooltip tooltip-img"
+            data-tooltip-content="分享到微信"
+            data-tooltip-img-tip="微信扫一扫"
+            data-tooltip-img-style="background-color: #fff; top: -10px; padding: 0.6rem 0.6rem 0.1rem 0.6rem;"
+        >
+            <i class="fa-brands fa-weixin"></i>
+        </li>
+        <li class="weibo share-item border-box flex-center tooltip"
+            data-tooltip-content="分享到微博"
+        >
+            <i class="fa-brands fa-weibo"></i>
+        </li>
+    </ul>
+</div>
+
+                        
+                    </div>
+                </div>
+
+                
+
+                
+                    <div class="post-nav border-box">
+                        
+                        
+                            <div class="next-post">
+                                <a class="next"
+                                   rel="next"
+                                   href="/2026/12/04/AI%E6%9D%82%E8%B0%88-%E7%A1%AE%E5%AE%9A%E6%80%A7%E7%BC%96%E6%8E%922026%E4%BC%81%E4%B8%9A%E7%BA%A7AI-Agent%E4%BB%8E%E5%AF%B9%E8%AF%9D%E5%BE%AA%E7%8E%AF%E5%88%B0%E7%8A%B6%E6%80%81%E6%9C%BA/"
+                                   title="AI杂谈 | 别再跟模型聊天了：2026 年企业级 AI Agent 的确定性编排转向"
+                                >
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis">AI杂谈 | 别再跟模型聊天了：2026 年企业级 AI Agent 的确定性编排转向</span>
+                                        <span class="post-nav-item">下一篇</span>
+                                    </span>
+                                    <span class="right arrow-icon flex-center">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        
+                    </div>
+                
+
+                
+                    
+
+
+    <div class="comments-container border-box">
+        <div id="comments-anchor" class="comment-area-title border-box">
+            <i class="fas fa-comments"></i>&nbsp;评论
+        </div>
+        <div class="comment-plugin-fail border-box">
+    <span class="fail-tip">评论插件加载失败</span>
+    <button class="reload keep-button">点击重新加载</button>
+</div>
+<div class="comment-plugin-loading flex-center border-box">
+    <i class="loading-icon fa-solid fa-spinner fa-spin"></i>
+    <span class="load-tip">正在加载评论插件</span>
+</div>
+<script data-pjax>
+  window.KeepCommentPlugin = {}
+  window.KeepCommentPlugin.hideLoading = () => {
+    const cplDom = document.querySelector('.comments-container .comment-plugin-loading')
+    cplDom.style.display = 'none'
+  }
+  window.KeepCommentPlugin.loadFailHandle = () => {
+    window.KeepCommentPlugin.hideLoading()
+    const cpfDom = document.querySelector('.comments-container .comment-plugin-fail')
+    cpfDom.style.display = 'flex'
+    cpfDom.querySelector('.reload').addEventListener('click', () => {
+      window.location.reload()
+    })
+  }
+</script>
+
+        
+            
+
+    <div class="waline-comment-container">
+        <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@waline/client@v2.15.8/dist/waline.css"/>
+        <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@waline/client@v2.15.8/dist/waline-meta.css"/>
+        <div id="waline-comment"></div>
+        <script data-pjax>
+          window.KeepCommentPlugin.walineOptions = JSON.parse('{}'.replace(/&#34;/g, '"'))
+          window.KeepCommentPlugin.walineOptions.el = '#waline-comment'
+          window.KeepCommentPlugin.walineOptions.comment = '.post-comments-count'
+          window.KeepCommentPlugin.walineOptions.serverURL = 'https://comment.daitanyu.top'
+          window.KeepCommentPlugin.walineOptions.lang = 'zh-CN' || 'zh-CN'
+          window.KeepCommentPlugin.walineOptions.reaction = 'false' === 'true'
+        </script>
+
+        
+            <script 
+                    src="//cdn.jsdelivr.net/npm/@waline/client@v2.15.8/dist/waline.js"
+                    async
+                    onerror="window.KeepCommentPlugin.loadFailHandle()"
+            ></script>
+            <script 
+                    async
+            >
+              window.KeepCommentPlugin.initWaline = () => {
+                if (window?.Waline) {
+                  window.Waline.init(window.KeepCommentPlugin.walineOptions)
+                  window.KeepCommentPlugin.hideLoading()
+                } else {
+                  setTimeout(() => {
+                    window.KeepCommentPlugin.initWaline()
+                  }, 1000)
+                }
+              }
+
+              if ('false' === 'true') {
+                setTimeout(() => {
+                  window.KeepCommentPlugin.initWaline()
+                }, 1200)
+              } else {
+                window.addEventListener('DOMContentLoaded', window.KeepCommentPlugin.initWaline)
+              }
+            </script>
+        
+
+        
+    </div>
+
+
+        
+    </div>
+
+
+
+
+
+                
+            </div>
+        </div>
+
+        
+            <div class="pc-post-toc right-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E5%A4%A9%E4%B9%8B%E5%86%85%EF%BC%8C%E4%B8%80%E4%B8%AA%E6%82%96%E8%AE%BA%E5%BC%8F%E7%9A%84%E7%8E%B0%E5%AE%9E"><span class="nav-number">1.</span> <span class="nav-text">一、三天之内，一个悖论式的现实</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81DeepSeek-%E7%9A%84%E4%B8%89%E7%BA%A7%E9%97%B8%E9%97%A8%E5%88%B0%E5%BA%95%E8%AF%B4%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">二、DeepSeek 的三级闸门到底说了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E8%AE%B8%E5%8F%AF%E8%AF%81%EF%BC%8C%E6%89%8D%E6%98%AF%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%8F%98%E9%87%8F"><span class="nav-number">3.</span> <span class="nav-text">三、许可证，才是真正的变量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Qwen4-35B-A3B-%E8%BF%99%E7%B1%BB%E6%A8%A1%E5%9E%8B%EF%BC%8C%E6%89%8D%E6%98%AF%E5%BC%80%E6%94%BE%E7%94%9F%E6%80%81%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%9C%B0%E5%9F%BA"><span class="nav-number">4.</span> <span class="nav-text">四、Qwen4-35B-A3B 这类模型，才是开放生态真正的地基</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%BF%99%E5%A5%97%E6%96%B0%E5%88%B6%E5%BA%A6%EF%BC%8C%E5%AF%B9%E8%B0%81%E6%9C%89%E5%88%A9%EF%BC%8C%E5%AF%B9%E8%B0%81%E4%B8%8D%E5%88%A9"><span class="nav-number">5.</span> <span class="nav-text">五、这套新制度，对谁有利，对谁不利</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%BF%98%E6%B2%A1%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">6.</span> <span class="nav-text">六、还没解决的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">7.</span> <span class="nav-text">结语</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E6%9D%A5%E6%BA%90"><span class="nav-number">8.</span> <span class="nav-text">参考来源</span></a></li></ol>
+    </div>
+</div>
+
+            </div>
+        
+    </div>
+</div>
+
+
+                
+            </div>
+        </div>
+
+        <div class="page-main-content-bottom border-box">
+            
+<footer class="footer border-box">
+    <div class="copyright-info info-item">
+    &copy;&nbsp;2026
+    
+            &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">YZDR</a>
+        
+    </div>
+
+    <div class="theme-info info-item">
+        由&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;驱动&nbsp;&&nbsp;主题&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+    </div>
+
+    
+
+    
+        <div class="count-info info-item">
+            
+                <span class="count-item border-box word">
+                    <span class="item-type border-box">总字数</span>
+                    <span class="item-value border-box word">146.5k</span>
+                </span>
+            
+
+            
+                <span class="count-item border-box uv">
+                    <span class="item-type border-box">访客数</span>
+                    <span class="item-value border-box uv" id="busuanzi_value_site_uv"></span>
+                </span>
+            
+
+            
+                <span class="count-item border-box pv">
+                    <span class="item-type border-box">访问量</span>
+                    <span class="item-value border-box pv" id="busuanzi_value_site_pv"></span>
+                </span>
+            
+        </div>
+    
+
+    
+        <div class="record-info info-item">
+            
+                
+                    <div class="record-item border-box">
+                        <a class=""
+                           target="_blank"
+                           href="https://beian.miit.gov.cn/"
+                        >
+                            湘ICP备2026001287号
+                        </a>
+                    </div>
+                
+            
+                
+                    <div class="record-item border-box">
+                        <a class=""
+                           target="_blank"
+                           href="https://beian.mps.gov.cn/#/query/webSearch?code=43072302000296"
+                        >
+                            湘公网安备43072302000296号
+                        </a>
+                    </div>
+                
+            
+        </div>
+    
+</footer>
+
+        </div>
+    </div>
+
+    <!-- post tools -->
+    
+        <div class="post-tools right-toc">
+            <div class="post-tools-container border-box">
+    <ul class="post-tools-list border-box">
+        <!-- PC encrypt again -->
+        
+
+        <!-- PC TOC show toggle -->
+        
+            <li class="tools-item flex-center toggle-show-toc">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        <!-- PC go comment -->
+        
+            <li class="tools-item flex-center go-to-comments">
+                <i class="fas fa-comment"></i>
+                <span class="post-comments-count"></span>
+            </li>
+        
+
+        <!-- PC full screen -->
+        <li class="tools-item flex-center full-screen">
+            <i class="fa-solid fa-expand"></i>
+        </li>
+    </ul>
+</div>
+
+        </div>
+    
+
+    <!-- side tools -->
+    <div class="side-tools">
+        <div class="side-tools-container border-box ">
+    <ul class="side-tools-list side-tools-show-handle border-box">
+        <li class="tools-item tool-font-adjust-plus flex-center">
+            <i class="fas fa-search-plus"></i>
+        </li>
+
+        <li class="tools-item tool-font-adjust-minus flex-center">
+            <i class="fas fa-search-minus"></i>
+        </li>
+
+        <!-- toggle mode -->
+        
+            <li class="tools-item tool-toggle-theme-mode flex-center">
+                <i class="fas fa-moon"></i>
+            </li>
+        
+
+        <!-- rss -->
+        
+
+        <!-- to bottom -->
+        <li class="tools-item tool-scroll-to-bottom flex-center">
+            <i class="fas fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="exposed-tools-list border-box">
+        
+            <li class="tools-item toggle-show-toc-tablet flex-center">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        
+            <li class="tools-item go-to-comments-tablet flex-center">
+                <i class="fas fa-comment"></i>
+            </li>
+        
+
+        <li class="tools-item tool-toggle-show flex-center">
+            <i class="fas fa-cog fa-spin"></i>
+        </li>
+
+        <li class="tools-item tool-scroll-to-top flex-center show-arrow">
+            <i class="arrow fas fa-arrow-up"></i>
+            <span class="percent"></span>
+        </li>
+    </ul>
+</div>
+
+    </div>
+
+    <!-- image mask -->
+    <div class="zoom-in-image-mask">
+    <img class="zoom-in-image">
+</div>
+
+
+    <!-- local search -->
+    
+        <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+          <span class="search-input-field-pre">
+            <i class="fas fa-keyboard"></i>
+          </span>
+            <div class="search-input-container">
+                <input autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="off"
+                       placeholder="搜索..."
+                       spellcheck="false"
+                       type="search"
+                       class="search-input"
+                >
+            </div>
+            <span class="close-popup-btn">
+                <i class="fas fa-times"></i>
+            </span>
+        </div>
+        <div id="search-result">
+            <div id="no-result">
+                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+    <!-- tablet toc -->
+    
+        <div class="tablet-post-toc-mask">
+            <div class="tablet-post-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E5%A4%A9%E4%B9%8B%E5%86%85%EF%BC%8C%E4%B8%80%E4%B8%AA%E6%82%96%E8%AE%BA%E5%BC%8F%E7%9A%84%E7%8E%B0%E5%AE%9E"><span class="nav-number">1.</span> <span class="nav-text">一、三天之内，一个悖论式的现实</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81DeepSeek-%E7%9A%84%E4%B8%89%E7%BA%A7%E9%97%B8%E9%97%A8%E5%88%B0%E5%BA%95%E8%AF%B4%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">二、DeepSeek 的三级闸门到底说了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E8%AE%B8%E5%8F%AF%E8%AF%81%EF%BC%8C%E6%89%8D%E6%98%AF%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%8F%98%E9%87%8F"><span class="nav-number">3.</span> <span class="nav-text">三、许可证，才是真正的变量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Qwen4-35B-A3B-%E8%BF%99%E7%B1%BB%E6%A8%A1%E5%9E%8B%EF%BC%8C%E6%89%8D%E6%98%AF%E5%BC%80%E6%94%BE%E7%94%9F%E6%80%81%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%9C%B0%E5%9F%BA"><span class="nav-number">4.</span> <span class="nav-text">四、Qwen4-35B-A3B 这类模型，才是开放生态真正的地基</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%BF%99%E5%A5%97%E6%96%B0%E5%88%B6%E5%BA%A6%EF%BC%8C%E5%AF%B9%E8%B0%81%E6%9C%89%E5%88%A9%EF%BC%8C%E5%AF%B9%E8%B0%81%E4%B8%8D%E5%88%A9"><span class="nav-number">5.</span> <span class="nav-text">五、这套新制度，对谁有利，对谁不利</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%BF%98%E6%B2%A1%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">6.</span> <span class="nav-text">六、还没解决的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">7.</span> <span class="nav-text">结语</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E6%9D%A5%E6%BA%90"><span class="nav-number">8.</span> <span class="nav-text">参考来源</span></a></li></ol>
+    </div>
+</div>
+
+            </div>
+        </div>
+    
+</main>
+
+
+
+
+
+<!-- common js -->
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/header-shrink.js"></script>
+
+<script src="/js/back2top.js"></script>
+
+<script src="/js/toggle-theme.js"></script>
+
+<script src="/js/code-block.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script src="/js/libs/anime.min.js"></script>
+
+
+<!-- local search -->
+
+    
+<script src="/js/local-search.js"></script>
+
+
+
+<!-- lazyload -->
+
+
+<div class="">
+    <!-- home page -->
+    
+
+    <!-- post page -->
+    
+        <!-- post-helper -->
+        
+<script src="/js/post/post-helper.js"></script>
+
+
+        <!-- toc -->
+        
+            
+<script src="/js/post/toc.js"></script>
+
+        
+
+        <!-- copyright-info -->
+        
+
+        <!-- share -->
+        
+            
+<script src="/js/post/share.js"></script>
+
+        
+    
+
+    <!-- categories page -->
+    
+
+    <!-- links page -->
+    
+
+    <!-- photos page -->
+    
+
+    <!-- tools page -->
+    
+</div>
+
+<!-- mermaid -->
+
+
+<!-- pjax -->
+
+
+
+    
+        
+    
+
+</body>
+</html>
