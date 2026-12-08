@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="baidu-site-verification" content="codeva-C8OslLkAbZ" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="keywords" content="生物信息学, 发酵工程, 智能体, AI, Hexo, Python, 技术笔记, 戴谭宇, YZDR">
+    <meta name="description" content="戴谭宇的技术笔记：生物信息学、发酵工程、AI 与智能体实践记录。">
+    <meta name="author" content="YZDR">
+    
+    <title>
+        
+            AI杂谈 | 藏在证明里的答案：2026 当 AI 顺手解出了没人要求它解的题 |
+        
+        YZDR&#39;s Blog
+    </title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="YZDR&#39;s Blog" />
+    <meta property="og:title" content="AI杂谈 | 藏在证明里的答案：2026 当 AI 顺手解出了没人要求它解的题" />
+    <meta property="og:description" content="戴谭宇的技术笔记：生物信息学、发酵工程、AI 与智能体实践记录。" />
+    <meta property="og:url" content="https://daitanyu.top" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AI杂谈 | 藏在证明里的答案：2026 当 AI 顺手解出了没人要求它解的题" />
+    <meta name="twitter:description" content="戴谭宇的技术笔记：生物信息学、发酵工程、AI 与智能体实践记录。" />
+    <link rel="alternate" type="application/atom+xml" title="YZDR&#39;s Blog" href="/atom.xml" />
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+        <link rel="shortcut icon" href="/images/title.ico">
+    
+    
+<link rel="stylesheet" href="/font/css/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/regular.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/solid.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/brands.min.css">
+
+    
+        
+            
+                
+<link rel="stylesheet" href="/css/custom.css">
+
+            
+        
+    
+    <script class="keep-theme-configurations">
+    const KEEP = window.KEEP || {}
+    KEEP.hexo_config = {"hostname":"daitanyu.top","root":"/","language":"zh-CN","path":"search.json"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#d35400","title":"YZDR's Blog","author":"YZDR","avatar":"/images/touxiang.jpg","logo":"/images/touxiang.jpg","favicon":"/images/title.ico"},"menu":{"home":"/                        || fa-solid fa-home","article":{"icon":"fa-solid fa-newspaper","children":[{"archives":"/archives          || fa-solid fa-box-archive"},{"tags":"/tags                  || fa-solid fa-tags"},{"categories":"/categories      || fa-solid fa-layer-group"}]},"me":{"icon":"fa-solid fa-user","children":[{"about":"/about || fa-solid fa-user-graduate"},{"links":"/links || fa-solid fa-link"}]},"emini":"https://gemini.google.com || fa-brands fa-google"},"first_screen":{"enable":true,"background_img":"/images/bg_light.jpg","background_img_dark":"/images/bg_dark.svg","description":"Keep writing and Keep loving.","hitokoto":true},"social_contact":{"enable":true,"links":{"github":"https://github.com/DaiTani","weixin":"img | /images/wechat.png","qq":"img | /images/qq.png","zhihu":"https://www.zhihu.com/people/wei-zhi-de-tian-cai","x":"https://x.com/T0nkJam","email":"2425476264@qq.com","bilibili":"https://space.bilibili.com/101675377"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":true},"home":{"announcement":null,"category":false,"tag":true,"post_datetime":"updated   || fa-solid fa-star"},"post":{"author_badge":{"enable":true,"level_badge":true,"custom_badge":["One","Two","Three"]},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":false,"share":true,"reward":{"enable":false,"img_link":null,"text":null,"icon":null}},"img_align":"center","code_block":{"tools":{"enable":true,"style":"default"},"highlight_theme":"obsidian"},"toc":{"enable":true,"number":true,"expand_all":false,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":true},"comment":{"enable":true,"use":"waline","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.39"},"waline":{"server_url":"https://comment.daitanyu.top","reaction":false,"version":"2.15.8"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":false},"cdn":{"enable":false,"provider":"cdnjs"},"pjax":{"enable":false},"footer":{"since":2026,"word_count":true,"site_deploy":{"enable":false,"provider":"aliyun","url":null},"record":{"enable":true,"list":[{"code":"湘ICP备2026001287号","link":"https://beian.miit.gov.cn/"},{"code":"湘公网安备43072302000296号","link":"https://beian.mps.gov.cn/#/query/webSearch?code=43072302000296"}]}},"inject":{"enable":true,"css":["/css/custom.css"],"js":[null]},"root":"","source_data":{"links":[{"title":"朋友"},{"name":"Wang Saixin","link":"https://wsx.daitanyu.top/","description":"我の大学舍友","avatar":"https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/img/20260117220256846.jpg?imageSlim"},{"title":"友情链接"},{"name":"Qlu","link":"https://www.qlu.edu.cn","description":"齐鲁工业大学（山东省科学院）官方网页","avatar":"https://favicon.im/www.qlu.edu.cn?larger=true"},{"name":"齐鲁工业大学网络运维","link":"https://wlyw.qlu.edu.cn","description":"校园网络服务与支持","avatar":"https://favicon.im/wlyw.qlu.edu.cn?larger=true"},{"name":"澧县一中","link":"https://www.lxyz.net","description":"湖南省澧县第一中学官方网页","avatar":"https://favicon.im/www.lxyz.net?larger=true"},{"title":"生物信息学"},{"name":"Rosalind","link":"https://rosalind.info/","description":"生物信息练习网站","avatar":"https://favicon.im/rosalind.info?larger=true"},{"name":"Galaxy","link":"https://usegalaxy.org/","description":"基于 Web 的生物信息分析平台，无需编程即可运行流程","avatar":"https://favicon.im/usegalaxy.org?larger=true"},{"name":"Primer3Web","link":"https://primer3.ut.ee/","description":"最经典的 PCR 引物设计在线工具","avatar":"https://favicon.im/primer3.ut.ee?larger=true"},{"name":"Bioconductor","link":"https://www.bioconductor.org/","description":"基于 R 语言的开源生物信息软件包集合","avatar":"https://favicon.im/www.bioconductor.org?larger=true"},{"name":"BioRender","link":"https://biorender.com/","description":"专业的生物医学绘图工具，生信论文配图神器","avatar":"https://favicon.im/biorender.com?larger=true"},{"name":"Bioinformatics.org","link":"https://www.bioinformatics.org","description":"历史悠久的生物信息学开源社区","avatar":"https://favicon.im/www.bioinformatics.org?larger=true"},{"name":"OMICTOOLS","link":"https://omictools.com","description":"组学分析工具的百科全书","avatar":"https://favicon.im/omictools.com?larger=true"},{"name":"arXiv Quantitative Biology","link":"https://arxiv.org/list/q-bio/new","description":"追踪定量生物学领域最前沿的预印本论文","avatar":"https://favicon.im/arxiv.org?larger=true"},{"title":"核心生物数据库"},{"name":"NCBI","link":"https://www.ncbi.nlm.nih.gov/","description":"美国国家生物技术信息中心","avatar":"https://favicon.im/www.ncbi.nlm.nih.gov?larger=true"},{"name":"UniProt","link":"https://www.uniprot.org/","description":"权威的蛋白质序列和功能信息数据库","avatar":"https://favicon.im/www.uniprot.org?larger=true"},{"name":"PDB (RCSB)","link":"https://www.rcsb.org/","description":"蛋白质及核酸的三维结构数据库","avatar":"https://favicon.im/www.rcsb.org?larger=true"},{"name":"Ensembl","link":"https://www.ensembl.org/","description":"脊椎动物基因组浏览器，包含基因注释和比对","avatar":"https://favicon.im/www.ensembl.org?larger=true"},{"name":"KEGG","link":"https://www.genome.jp/kegg/","description":"京都基因与基因组百科全书，代谢通路图必备","avatar":"https://favicon.im/www.genome.jp?larger=true"},{"name":"TCGA (GDC)","link":"https://portal.gdc.cancer.gov/","description":"癌症基因组图谱，肿瘤生信分析核心数据源","avatar":"https://favicon.im/portal.gdc.cancer.gov?larger=true"},{"name":"EBI (EMBL-EBI)","link":"https://www.ebi.ac.uk/","description":"欧洲生物信息学研究所，欧洲版 NCBI","avatar":"https://favicon.im/www.ebi.ac.uk?larger=true"},{"title":"学术资源"},{"name":"PubMed","link":"https://pubmed.ncbi.nlm.nih.gov/","description":"生物医学领域最全的文献搜索数据库","avatar":"https://favicon.im/pubmed.ncbi.nlm.nih.gov?larger=true"},{"name":"Sci-Hub","link":"https://sci-hub.se/","description":"知识无国界，免费获取学术论文的工具","avatar":"https://favicon.im/sci-hub.se?larger=true"},{"name":"Connected Papers","link":"https://www.connectedpapers.com/","description":"论文引文网络可视化工具，快速了解领域脉络","avatar":"https://favicon.im/www.connectedpapers.com?larger=true"},{"name":"DeepL","link":"https://www.deepl.com/translator","description":"比谷歌翻译更专业的学术论文翻译工具","avatar":"https://favicon.im/www.deepl.com?larger=true"},{"title":"工具"},{"name":"Font Awesome","link":"https://fontawesome.com","description":"世界上最流行的图标库。","avatar":"https://favicon.im/fontawesome.com?larger=true"},{"name":"网站图标获取器","link":"https://favicon.im/zh","description":"即时获取和下载任何网站的图标。","avatar":"https://favicon.im/favicon.im?larger=true"},{"name":"Gemini","link":"https://gemini.google.com/app","description":"Google 旗下 AI 聊天对话工具","avatar":"https://favicon.im/gemini.google.com?larger=true"},{"name":"ChatGPT","link":"https://chat.openai.com/","description":"OpenAI 旗下 AI 聊天对话工具","avatar":"https://favicon.im/openai.com?larger=true"},{"name":"GitHub 镜像站","link":"https://kkgithub.com/","description":"国内极速访问 GitHub 的加速镜像","avatar":"https://favicon.im/github.com?larger=true"},{"name":"Carbon","link":"https://carbon.now.sh/","description":"将你的代码块转换成精美的分享图片","avatar":"https://favicon.im/carbon.now.sh?larger=true"},{"name":"TinyPNG","link":"https://tinypng.com/","description":"智能压缩图片，大幅提升网页加载速度","avatar":"https://favicon.im/tinypng.com?larger=true"},{"name":"Shields.io","link":"https://shields.io/","description":"为你的博客和项目生成精美的 SVG 徽章","avatar":"https://favicon.im/shields.io?larger=true"}],"tools":[{"category":"聊天 AI","anchorId":"JUU4JTgxJThBJUU1JUE0JUE5JTIwQUk0"},{"name":"ChatGPT","link":"https://chat.openai.com/","description":"OpenAI 旗下 AI 聊天对话工具","image":"/images/tools/chatgpt.svg"},{"name":"Gemini","link":"https://gemini.google.com/app","description":"Google 旗下 AI 聊天对话工具","image":"/images/tools/gemini.svg"}]},"version":"4.2.5"}
+    KEEP.language_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"}
+    KEEP.language_code_block = {"copy":"复制代码","copied":"已复制","fold":"折叠代码块","folded":"已折叠"}
+    KEEP.language_copy_copyright = {"copy":"复制版权信息","copied":"已复制","title":"原文标题","author":"原文作者","link":"原文链接"}
+  </script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+        <span class="scroll-progress-bar"></span>
+    
+
+    
+</div>
+
+
+
+<main class="page-container border-box">
+    <!-- home first screen  -->
+    
+
+    <!-- page content -->
+    <div class="page-main-content border-box">
+        <div class="page-main-content-top">
+            
+<header class="header-wrapper">
+
+    <div class="border-box header-content">
+        <div class="left flex-start border-box">
+            
+                <a class="logo-image border-box" href="/">
+                    <img src="/images/touxiang.jpg">
+                </a>
+            
+            <a class="site-name border-box" href="/">
+               YZDR&#39;s Blog
+            </a>
+        </div>
+
+        <div class="right border-box">
+            <div class="pc border-box">
+                <ul class="menu-list border-box">
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/">
+                                
+                                    <i class="menu-text-color menu-icon fa-solid fa-home"></i>
+                                
+                                首页
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box has-sub-menu">
+                            <a class="menu-text-color border-box" href="javascript:void(0);">
+                                
+                                    <i class="menu-text-color menu-icon fa-solid fa-newspaper"></i>
+                                
+                                ARTICLE
+                                
+                                    <i class="menu-text-color collapse-icon fa-solid fa-angle-down"></i>
+                                
+                            </a>
+                            
+                                <ul class="sub-menu-list border-box">
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/archives">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-box-archive"></i>
+                                                
+                                                归档
+                                            </a>
+                                        </li>
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/tags">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-tags"></i>
+                                                
+                                                标签
+                                            </a>
+                                        </li>
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/categories">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-layer-group"></i>
+                                                
+                                                分类
+                                            </a>
+                                        </li>
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box has-sub-menu">
+                            <a class="menu-text-color border-box" href="javascript:void(0);">
+                                
+                                    <i class="menu-text-color menu-icon fa-solid fa-user"></i>
+                                
+                                我的
+                                
+                                    <i class="menu-text-color collapse-icon fa-solid fa-angle-down"></i>
+                                
+                            </a>
+                            
+                                <ul class="sub-menu-list border-box">
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/about">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                                
+                                                关于
+                                            </a>
+                                        </li>
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/links">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-link"></i>
+                                                
+                                                友链
+                                            </a>
+                                        </li>
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" target="_blank" rel="noopener" href="https://gemini.google.com">
+                                
+                                    <i class="menu-text-color menu-icon fa-brands fa-google"></i>
+                                
+                                EMINI
+                                
+                            </a>
+                            
+                        </li>
+                    
+                    
+                        <li class="menu-item search search-popup-trigger">
+                            <i class="menu-text-color fas search fa-search"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="mobile border-box flex-start">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+                
+                <div class="icon-item menu-bar">
+                    <div class="menu-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-drawer">
+        <ul class="drawer-menu-list border-box">
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-solid fa-home"></i>
+                                </span>
+                            
+                            首页
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box has-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="javascript:void(0);">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-solid fa-newspaper"></i>
+                                </span>
+                            
+                            ARTICLE
+                        </a>
+                        
+                            <i class="right-side collapse-icon fa-solid fa-angle-left"></i>
+                        
+                    </label>
+                    
+                        <ul class="drawer-sub-menu-list border-box">
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/archives">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-box-archive"></i>
+                                            </span>
+                                        
+                                        归档
+                                    </a>
+                                </li>
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/tags">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-tags"></i>
+                                            </span>
+                                        
+                                        标签
+                                    </a>
+                                </li>
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/categories">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-layer-group"></i>
+                                            </span>
+                                        
+                                        分类
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box has-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="javascript:void(0);">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-solid fa-user"></i>
+                                </span>
+                            
+                            我的
+                        </a>
+                        
+                            <i class="right-side collapse-icon fa-solid fa-angle-left"></i>
+                        
+                    </label>
+                    
+                        <ul class="drawer-sub-menu-list border-box">
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/about">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                            </span>
+                                        
+                                        关于
+                                    </a>
+                                </li>
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/links">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-link"></i>
+                                            </span>
+                                        
+                                        友链
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" target="_blank" rel="noopener" href="https://gemini.google.com">
+                            
+                                <span class="menu-icon-wrap border-box flex-center">
+                                    <i class="drawer-menu-text-color menu-icon fa-brands fa-google"></i>
+                                </span>
+                            
+                            EMINI
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="page-main-content-middle border-box">
+
+            <div class="main-content border-box">
+                
+
+                    
+<div class="fade-in-down-animation">
+    <div class="post-page-container border-box">
+        <div class="post-content-container border-box">
+            
+
+            <div class="post-content-bottom border-box">
+                
+                    <div class="post-title">
+                        AI杂谈 | 藏在证明里的答案：2026 当 AI 顺手解出了没人要求它解的题
+                    </div>
+                
+
+                
+                    <div class="post-header border-box">
+                        
+                            <div class="avatar-box border-box">
+                                <img src="/images/touxiang.jpg">
+                            </div>
+                        
+                        <div class="info-box">
+                            <div class="author border-box">
+                                <span class="name">YZDR</span>
+                                
+                                    <span class="author-badge">Lv4</span>
+                                
+                            </div>
+                            <div class="meta-info border-box">
+                                
+
+<div class="post-meta-info-container border-box post">
+    <div class="post-meta-info border-box">
+        
+
+        
+            <span class="meta-info-item post-create-date">
+                <i class="icon fa-solid fa-calendar-plus"></i>&nbsp;
+                <span class="datetime">2026-12-08 10:00:00</span>
+            </span>
+
+            
+                <span class="meta-info-item post-update-date">
+                    <i class="icon fa-solid fa-file-pen"></i>&nbsp;
+                    <span class="datetime" data-updated="Tue Dec 08 2026 10:13:15 GMT+0800">2026-12-08 10:13:15</span>
+                </span>
+            
+        
+
+        
+            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+                <ul class="post-category-ul">
+                    
+                            <li class="category-item"><a href="/categories/AI%E6%9D%82%E8%B0%88/">AI杂谈</a></li>
+                        
+                    
+                </ul>
+            </span>
+        
+
+        
+            <span class="post-tag meta-info-item border-box">
+                <ul class="post-tag-ul">
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/AI/">AI</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/">形式化验证</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Lean/">Lean</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/AI-for-Science/">AI for Science</a></li>
+                        
+                    
+                </ul>
+            </span>
+        
+
+        
+        
+            <span class="meta-info-item post-wordcount">
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>4.7k 字</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-min2read">
+                <i class="icon fas fa-clock"></i>&nbsp;<span>16 分钟</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-pv">
+                <i class="icon fas fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+            </span>
+        
+    </div>
+
+    
+</div>
+
+                            </div>
+                        </div>
+                    </div>
+                
+
+                <div class="post-content keep-markdown-body ">
+                    
+
+                    
+                         <p>2026 年 11 月 24 日，OpenAI 在 arXiv 上放出了一篇标题极其朴素的预印本：《The matrix multiplication exponent is nine fourths》（矩阵乘法指数是九分之四）。论文作者署名的不是任何一位人类研究者，而是”一个尚未发布的内部模型”。</p>
+<p>它的主张很大：对任意 $n \ge 2$，任何形式算术电路要完成两个 $n \times n$ 矩阵相乘，至少需要 $n^{9&#x2F;4}$ 量级的乘法或除法门——这是数学里悬了几十年的下界问题。</p>
+<p>但真正让复杂度 theorists 坐直身体的，不是标题里的那个 9&#x2F;4。</p>
+<p>12 月 4 日，《New Scientist》曝了一件事：这篇论文的证明过程中，模型先证明了一个<strong>超线性的布尔电路下界</strong>——针对”判断一个列表里的元素是否两两不同”（element distinctness）这个问题。而这个结论，理论计算机科学界从 1970 年代初就一直在追，<strong>OpenAI 自己没有标注它，公司里的人似乎谁都没注意到</strong>。</p>
+<p>发现者是特拉维夫大学的 Or Zamir 和 MIT 的 Ryan Williams。两人是读证明正文时撞见这个引理的。Zamir 对《New Scientist》说了一句被广泛引用的话：</p>
+<blockquote>
+<p>“它不是一个在乎科学的科学家，它是一个回答良构问题的机器人。”</p>
+</blockquote>
+<p>这句话与其说是抱怨，不如说是对一种新科研形态的精准描述。今天这篇文章想聊的，就是这件事背后那条还没被完全理解的流水线：<strong>当机器开始写证明，人类的评审流程在哪里失效了？</strong></p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/verif2612-01-blackboard-equations.jpg"  alt="黑板上写满数学与物理公式，E&#x3D;mc² 的字样格外醒目，这是人类数学研究最经典的视觉符号">（图：Unsplash）</p>
+<h2 id="一、这次”漏看”到底是怎么发生的"><a href="#一、这次”漏看”到底是怎么发生的" class="headerlink" title="一、这次”漏看”到底是怎么发生的"></a>一、这次”漏看”到底是怎么发生的</h2><p>先把事实链条摆清楚，因为这件事的关键不在”AI 很厉害”，而在”漏看”这件事的结构性。</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-10-02</td>
+<td>OpenAI 此前预印本已证明 $9&#x2F;4$ 上界可达（复数域）</td>
+<td>上界部分此前已公开</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>《The matrix multiplication exponent is nine fourths》发布</td>
+<td>全新的是<strong>下界</strong>，即”不能再小了”</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>论文正文中间出现 element distinctness 的超线性下界引理</td>
+<td>模型把它当作<strong>中间步骤</strong>，未单独陈述为成果</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>OpenAI 另发一篇声称反驳光滑 4 维 Poincaré 猜想的预印本</td>
+<td>同一节奏，一周内两篇</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>《New Scientist》报道 Zamir 与 Williams 的发现</td>
+<td>论文标题、摘要、发布说明均未提及该引理</td>
+</tr>
+<tr>
+<td>此后</td>
+<td>独立复现者提交 Lean 重述仓库</td>
+<td>电路下界的推论被机器检验通过</td>
+</tr>
+</tbody></table>
+<p>技术上的转化其实不复杂：论文的证明会把一个布尔电路（一个由两输入门组成的判定”元素互异”的排序网络加比较器）逐门转成它所使用的张量网络，代价是常数级别。同样的转换对任何两输入门电路都成立——所以如果”元素互异”有一个小电路，就会导出一个小网络，而论文的定理 2.2 恰好禁止这一点。写成结论就是：判定 $2^w$ 个 $2w$ 位串的元素互异，任何布尔电路的规模都必须超过 $\Omega(n \cdot (\log n)^{\sigma})$，其中 $n$ 是输入长度。</p>
+<p>这个下界此前不是”没人想过”。已知的一般电路最好显式下界是线性的 $4n - O(\log n)$（Mishra 与 Santhanam），而元素互异问题此前的下界是分支程序（branching program）上的时空权衡，不是电路规模的超线性下界。换句话说，这不是把已知结果换个写法，而是一个<strong>新类型的结果</strong>。</p>
+<p>于是问题来了：这么重的东西，怎么会没人看见？</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/verif2612-02-math-book.jpg"  alt="打开的数学书，页面上是积分计算的公式与解题步骤，旁边放着一支笔">（图：Unsplash）</p>
+<h2 id="二、评审流水线上的一个结构性缺口"><a href="#二、评审流水线上的一个结构性缺口" class="headerlink" title="二、评审流水线上的一个结构性缺口"></a>二、评审流水线上的一个结构性缺口</h2><p>坦白说，”人类评审漏看了”这件事本身并不新鲜。论文评审历史上从来不缺漏读。但这次漏读的<strong>机制</strong>和以往不同，值得单独拆开看。</p>
+<p>传统的数学工作流有一条隐形的注意力流水线：读标题 → 读摘要 → 读引理陈述 → 决定要不要精读。而这篇论文的形状，恰好让这条流水线精准地绕开了那个引理：</p>
+<ul>
+<li><strong>标题锚定</strong>。标题只承诺 9&#x2F;4。所有读者（包括 OpenAI 自己的发布团队）都在”矩阵乘法指数”这个语义框里阅读，一旦进入这个框，超线性布尔电路下界就变成一个”看不懂的中间步骤”，而不是一个”独立的成果”。</li>
+<li><strong>它是副产品，不是主张</strong>。模型不是在做研究，它在解一道题。它证明这个引理，是因为这个引理在通往 9&#x2F;4 的路上有用。它没有任何动机去把它单独拎出来、命名、格式化、放进摘要。人类作者会做”顺手多证明了一个更强的东西”这件事吗？会，这正是人类审稿人期待看到的”意外之喜”。但模型没有”读者”这个概念。</li>
+<li><strong>公司内部没有第二读者</strong>。一篇 100 多页、术语自造、表述冗长晦涩的预印文，扔进一个以发布速度为 KPI 的研究流水线里，现实的概率是：写完 → 形式化检查通过 → 发出去。而《New Scientist》的报道里，Zamir 说他”不知道在发布之前是否真有人完整读过它”。这很反直觉，但完全合理——<strong>一个证明正确、形式化通过的产物，在流程上已经”完成”了</strong>，没有任何机制要求有人去做”这里面是否还有别的东西”的额外扫描。</li>
+</ul>
+<p>Zamir 顺带吐槽了一句这篇论文”写得差、冗长、晦涩”，而这一点恰恰是关键：<strong>它让人类读者阅读它的成本变得极高</strong>。一篇写得漂亮、结论分明的论文，会有人读；一篇晦涩的、只有作者（此处是作者本人也不懂其全貌的模型）才能驾驭的长文，人类的默认策略是跳过。</p>
+<p>所以这件事的真正教训不是”OpenAI 犯了错”，而是：<strong>当产出的速度远超人类完整阅读的吞吐量时，”人类发现遗漏”这个环节会成为整个科研流水线的瓶颈，而且是一个静默的瓶颈</strong>——它不报错，不失败，只是让一个可能改变理论计算机科学的结论在论文堆里躺着，直到两个正好在读那篇论文的人碰巧读到。</p>
+<h2 id="三、Lean-验证了什么，又没验证什么"><a href="#三、Lean-验证了什么，又没验证什么" class="headerlink" title="三、Lean 验证了什么，又没验证什么"></a>三、Lean 验证了什么，又没验证什么</h2><p>很多人看到”AI 写证明”这件事的第一反应是：现在有形式化验证了，Lean 能逐行检查，错了会被拒绝。这话对，但不完整——而且不完整的地方，恰好构成 2026 年这一整轮事件的核心张力。</p>
+<p>先说这次的具体情况。据分析，OpenAI 随论文发布的 Lean 形式化，证明的是一个<strong>更窄的定理</strong>：针对无除法门（division-free）、计算形式多项式恒等式的电路；而标题上的主定理是<strong>允许除法门</strong>的。两者之间存在真实的覆盖差距，OpenAI 自己的 README 里记录了这个差距。而在那批 722 份手稿的仓库里，自述的 Lean 形式化比例约为 42%——超过一半的产出，其核心命题并没有被机器检验过。</p>
+<p>再说更一般的信任边界。Anthropic 在 2026 年 9 月发布费马大定理完全形式化时，其 README 罕见地明确列出了验证边界：</p>
+<ol>
+<li>Lean 内核本身（信任根）；</li>
+<li>Mathlib 的定义与引理（信任根）；</li>
+<li>固定的工具链版本；</li>
+<li>独立检查器二次复核（Anthropic 用 nanoda 做了第二内核检查）；</li>
+<li>以及<strong>最容易被忽略的一条</strong>——“生成的证明图确实对应我们想证明的那个定理”。</li>
+</ol>
+<p>第 5 条是纯人类判断，且无法被任何工具自动化。形式化验证能回答”这一串推导步骤是否合法”，但回答不了”我们形式化的这个陈述，是不是我们以为自己形式化的那个陈述”。这个缝隙被称为 <em>statement fidelity</em>（陈述保真度），它是 2026 年形式化验证领域最真实的暗礁。</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/verif2612-03-code-dark.jpg"  alt="深色背景中流动的代码与像素干扰，抽象而密集，像形式化证明的中间产物">（图：Unsplash）</p>
+<p>把它和 11 月 30 日 Anthropic 那批格密码学论文放在一起看，边界就更清楚了。那四篇论文附带 Lean 4 形式化，第一篇《Galactic quasi-polynomial quantum algorithms for integral and module lattices》长达 283 页。流程本身值得学习：结果在 11 月 16 日先交给外部密码学家组成的 Cryptography Incident Review Group（CIRG）和美国政府，论文与机器检查的形式化在 11 月 30 日才公开。Cloudflare 的研究者随后公开评估：这些结果对当前部署的后量子标准<strong>不构成实际威胁</strong>——新算法瞄准的是格问题，不是 RSA，也不是比特币用的椭圆曲线。</p>
+<p>这是 2026 年出现的一个值得注意的范式：<strong>先私下送给受影响的人，再公开发布</strong>。它把”形式化验证”和”影响评估”这两件事解耦了——前者保证定理为真，后者保证没人因此恐慌。</p>
+<p>对照 10 月 26 日 OpenAI 那批同时公布的三项发现（局部平滑猜想在所有维度上的证明，进而解决 Kakeya 猜想与 Stein 限制猜想；ETH 的反例；四维相互作用的量子场论存在性证明），数学与复杂性结论都附了 Lean 证明，物理那项没有——机器检验的适用范围，仍然是按学科分层的。</p>
+<h2 id="四、2026-年的形式化验证成绩单"><a href="#四、2026-年的形式化验证成绩单" class="headerlink" title="四、2026 年的形式化验证成绩单"></a>四、2026 年的形式化验证成绩单</h2><p>如果把今年散落的事件排成一张表，能看清一条清晰的曲线：从”模型偶尔解出难题”，走向”模型产出可被机器检验的批量成果”，再走向”机器检验本身成为研究与发布流程的正式环节”。</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>主体</th>
+<th>事件</th>
+<th>形式化状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-01</td>
+<td>Google DeepMind（Gemini）</td>
+<td>梳理 700 个 Erdős 开放问题，13 个得到处理</td>
+<td>人工专家逐条评分</td>
+</tr>
+<tr>
+<td>2026-05</td>
+<td>OpenAI 内部模型</td>
+<td>推翻 Erdős 单位距离猜想（1946 年至今未解）</td>
+<td>93 页证明，九位数学家（含 Fields Medal 得主 Timothy Gowers、Melanie Wood）复核</td>
+</tr>
+<tr>
+<td>2026-08-01</td>
+<td>OpenAI（Astra）</td>
+<td>249 页手稿 + GitHub，10 个十年以上无进展的问题</td>
+<td>每个结果配 Lean 4 证书</td>
+</tr>
+<tr>
+<td>2026-09-04</td>
+<td>Anthropic</td>
+<td>费马大定理完整形式化</td>
+<td>Claude 自主运行 11 天，nanoda 第二内核复核</td>
+</tr>
+<tr>
+<td>2026-10-06</td>
+<td>OpenAI</td>
+<td>722 份手稿、372 个结果族</td>
+<td>自述约 42% 完成 Lean 形式化，仓库标注为”unchecked”</td>
+</tr>
+<tr>
+<td>2026-10-26</td>
+<td>OpenAI</td>
+<td>Kakeya &#x2F; Stein 限制猜想、ETH 反例、4 维 QFT 存在性</td>
+<td>数学与复杂性结论配 Lean 证明</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>OpenAI</td>
+<td>矩阵乘法指数 9&#x2F;4 下界</td>
+<td>Lean 覆盖窄于主定理（无除法门 vs 允许除法门）</td>
+</tr>
+<tr>
+<td>2026-11-30</td>
+<td>Anthropic</td>
+<td>四篇格密码学论文</td>
+<td>Lean 4 形式化，先送 CIRG 与政府，评估为无实际威胁</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>外部研究者</td>
+<td>发现 9&#x2F;4 论文中隐含的布尔电路超线性下界</td>
+<td>独立 Lean 重述仓库已提交</td>
+</tr>
+</tbody></table>
+<p>三个细节值得单独标出来。</p>
+<p><strong>第一，”已解决”需要重新定义。</strong> Google DeepMind 1 月处理 700 个 Erdős 问题时，13 个得到推进，其中<strong>5 个看似新解，8 个在文献里早已有解</strong>。模型给出的答案与人类正确答案之间的区分，本身就是一项昂贵的工作。这提醒我们：AI 产出的数量增长，会把”甄别”变成新的瓶颈，而甄别所需的领域知识密度，远高于生成。</p>
+<p><strong>第二，”证明”这个动作正在贬值，”形式化”这个动作正在升值。</strong> Anthropic 的费马大定理工作产出的不是新数学——FLT 早就证明了——而是<strong>把已有的数学变成机器可检验的形式</strong>。这看起来像倒退，其实是数学基础设施的升级：一旦一个定理有了 Lean 证书，它就可以被程序调用、被组合、被自动形式化库引用。Keith Buzzard（Lean 社区的核心推动者）在评价这件事时说，如果费马大定理的自动形式化现在就能做，那就意味着<strong>现代数学文献的自动形式化向前迈了一大步</strong>，随之而来的是严格检查 AI 生成数学的可行路径——而这在今天还极其昂贵。</p>
+<p><strong>第三，评价体系正在分化。</strong> “AI 解出了多少个难题”和”人类因此多知道了什么”，正在变成两个不同的问题。前者的答案在 2026 年是几百；后者，诚实的答案仍然是：目前主要还是<strong>工具本身</strong>。</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/verif2612-04-proof-sign.jpg"  alt="一个人坐在蓝色沙发上读书，身后的砖墙上挂着写有 PROOF 字样的标牌">（图：Unsplash）</p>
+<h2 id="五、对科研范式的三个具体启示"><a href="#五、对科研范式的三个具体启示" class="headerlink" title="五、对科研范式的三个具体启示"></a>五、对科研范式的三个具体启示</h2><p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/verif2612-05-teacher-blackboard.jpg"  alt="一位老师站在黑板前讲解复杂的数学与化学公式，黑板上写满了推导过程">（图：Unsplash）</p>
+<p><strong>其一，”机器做证明”改变的是分工，不是终点。</strong> 当模型负责生成、机器负责检验，剩下的那个位置——判断”这份产出里哪一条值得被单独拎出来”——就落在了人身上。而这个判断恰恰需要数学品味：你要能在满纸晦涩的中间步骤里认出哪一个引理，其实比标题上的结论更有分量。Zamir 和 Williams 做的事，本质上就是把这份品味用在了一份机器写的、写得并不好的证明上。</p>
+<p><strong>其二，产出速度已经越过了评审吞吐量。</strong> 这是所有”AI 参与科研”讨论里最被低估的一条。当一个月里有几十份 AI 生成的长文等待人类细读，人类最理性的策略必然是跳过。解决方案不是”让人读得更努力”，而是<strong>改变评审的形态</strong>：</p>
+<ul>
+<li>让模型先做<strong>结构化摘要</strong>：从每篇产出中自动提取所有独立的中间结论，并标注哪些是最终主张的严格推论；</li>
+<li>让形式化覆盖率本身成为<strong>公开的、可比较的指标</strong>，而不是仓库里一行小字；</li>
+<li>把”陈述保真度”检查做成<strong>流水线环节</strong>——由独立系统比对”标题主张”与”形式化证明的定理陈述”，不一致就自动标红。</li>
+</ul>
+<p><strong>其三，影响评估必须早于公开发布。</strong> Anthropic 与 CIRG 的这次协作，把”我们可能让某些人的工作受影响”这件事放在了时间轴的前面。这不是公关姿态，而是数学与密码学交叉地带特有的义务：一个新的格算法哪怕不被认为有实际威胁，也可能被市场误读（11 月 30 日后主要加密资产确实出现明显下跌，而《金融时报》后续报道称相关研究并未破解 RSA-2048）。<strong>当成果的传播速度超过事实校正速度时，主动沟通不是可选项。</strong></p>
+<h2 id="六、尚未解决的三个问题"><a href="#六、尚未解决的三个问题" class="headerlink" title="六、尚未解决的三个问题"></a>六、尚未解决的三个问题</h2><p>把这些线索摊开，还能看到几个没被解决的问题。</p>
+<p><strong>一是”证明可读性”会不会成为新瓶颈。</strong> 形式化验证消除了”证错”的风险，但放大了”读不懂”的风险。 Zamir 说这篇论文”写得差、冗长、晦涩”，即便专家读懂也需要时间。当产出规模达到人类无法全部细读的程度，谁来决定什么值得被读、什么可以永远沉底？目前还没有答案，而这个问题的答案会直接决定 AI 生成数学的实际社会价值。</p>
+<p><strong>二是形式化本身的瓶颈。</strong> Lean 证明了定理，却不替你完成从自然语言论文到形式化陈述的翻译。42% 的形式化覆盖率不是模型不够强，而是<strong>陈述保真度</strong>这个环节仍然是纯人工的、缓慢的、且需要真正的领域直觉。谁来写那一行 <code>theorem</code>？这是当前形式化验证流水线里最硬的一段人工。</p>
+<p><strong>三是激励结构的错位。</strong> 仓库把论文称为”raw research data, rather than polished academic papers”（原始研究数据，而非打磨过的学术论文）——这个自我定位很诚实，但也暴露了激励问题：目前推动这些工作的，是实验室的发布节奏，而不是学术共同体的认可机制。在同行评议的激励、评价体系跟上之前，这些成果的学术地位其实仍是悬置的。</p>
+<p><img   src="https://blog-1394183442.cos.ap-guangzhou.myqcloud.com/blog-img/verif2612-06-math-chalkboard.jpg"  alt="一块写满数学公式与符号的黑板，公式密密麻麻地铺满整面墙">（图：Unsplash）</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>把 2026 年这半年看下来，一个图景逐渐清晰：<strong>AI 在”生成可验证产物”这条路上，已经走得比大多数人预期的远；而人类在这条路上的新岗位，是”发现可验证产物里值得说的东西”。</strong></p>
+<p>Zamir 那句”它不是在乎科学的科学家，它是回答良构问题的机器人”，与其说是对模型的失望，不如说是对人类分工的提醒。当机器可以穷尽地给出良构问题的答案、并且用形式系统为自己的答案背书时，真正稀缺的就不再是”解出来”，而是**”看出什么值得解、什么值得被记住”**。</p>
+<p>这台机器很勤奋，也很诚实——它把答案连同证明一起交了出来，甚至交出了一个连它自己都不知道该怎么命名的更强结论。至于这份答卷里最值钱的那一页是谁先翻到的，恐怕还得靠人类的眼睛。</p>
+<blockquote>
+<p>真正稀缺的从来不是答案，而是看出答案里哪一句值得被记住。</p>
+<p>—— 写于 2026 年 12 月 8 日</p>
+</blockquote>
+<hr>
+<p><strong>主要参考来源</strong></p>
+<ul>
+<li><em>New Scientist</em>，《OpenAI solved a huge problem in computer science and didn’t even notice》，2026-12-04。</li>
+<li>OpenAI，《The matrix multiplication exponent is nine fourths》预印本及其 Lean 形式化（<code>openai/math</code>），2026-11-24。</li>
+<li>独立复现仓库 <code>rille111/matmul-9-4-listdistinct</code>（Lean 重述与布尔电路推论）。</li>
+<li>Anthropic 形式化数学仓库 <code>lattices</code> 文件夹（格密码学四篇论文及 Lean 4 形式化），2026-11-30。</li>
+<li>Extrapolator，《OpenAI Shares Lean Proofs for Math and Computer Science》，2026-10-26。</li>
+<li>Fourfold AI，《The Death of ETH? Inside the AI Disproof Shaking Theoretical Computer Science》，2026-11-06。</li>
+<li>Developers Digest，《Anthropic’s Fermat Proof Is an Autoformalization Milestone》，2026-09-05。</li>
+<li>System Design Academy，《Anthropic lattice attack: is ML-KEM broken? Explained》（CIRG 评审时间线），2026-12。</li>
+<li>munderdiffl.in，《Anthropic Lattice Cryptography Papers: Is ML-KEM Safe?》，2026-12-01。</li>
+</ul>
+
+                    
+                </div>
+
+                
+
+                <div class="post-bottom-tags-and-share border-box">
+                    <div>
+                        
+                            <ul class="post-tags-box border-box">
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/AI/">AI</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/">形式化验证</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/Lean/">Lean</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/AI-for-Science/">AI for Science</a>
+                                    </li>
+                                
+                            </ul>
+                        
+                    </div>
+                    <div>
+                        
+                            <div class="post-share-container border-box">
+    <ul class="share-list-wrap border-box">
+        <li class="qq share-item border-box flex-center tooltip"
+            data-tooltip-content="分享到 QQ"
+        >
+            <i class="fa-brands fa-qq"></i>
+        </li>
+        <li class="wechat share-item border-box flex-center tooltip tooltip-img"
+            data-tooltip-content="分享到微信"
+            data-tooltip-img-tip="微信扫一扫"
+            data-tooltip-img-style="background-color: #fff; top: -10px; padding: 0.6rem 0.6rem 0.1rem 0.6rem;"
+        >
+            <i class="fa-brands fa-weixin"></i>
+        </li>
+        <li class="weibo share-item border-box flex-center tooltip"
+            data-tooltip-content="分享到微博"
+        >
+            <i class="fa-brands fa-weibo"></i>
+        </li>
+    </ul>
+</div>
+
+                        
+                    </div>
+                </div>
+
+                
+
+                
+                    <div class="post-nav border-box">
+                        
+                        
+                            <div class="next-post">
+                                <a class="next"
+                                   rel="next"
+                                   href="/2026/12/07/AI%E6%9D%82%E8%B0%88-%E6%8A%80%E8%83%BD%E8%87%AA%E6%BC%94%E5%8C%962026%E5%BD%93%E6%99%BA%E8%83%BD%E4%BD%93%E6%8A%8A%E9%94%99%E8%AF%AF%E5%8F%98%E6%88%90%E8%B5%84%E4%BA%A7/"
+                                   title="AI杂谈 | 技能自演化：2026 年当智能体把错误变成资产"
+                                >
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis">AI杂谈 | 技能自演化：2026 年当智能体把错误变成资产</span>
+                                        <span class="post-nav-item">下一篇</span>
+                                    </span>
+                                    <span class="right arrow-icon flex-center">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        
+                    </div>
+                
+
+                
+                    
+
+
+    <div class="comments-container border-box">
+        <div id="comments-anchor" class="comment-area-title border-box">
+            <i class="fas fa-comments"></i>&nbsp;评论
+        </div>
+        <div class="comment-plugin-fail border-box">
+    <span class="fail-tip">评论插件加载失败</span>
+    <button class="reload keep-button">点击重新加载</button>
+</div>
+<div class="comment-plugin-loading flex-center border-box">
+    <i class="loading-icon fa-solid fa-spinner fa-spin"></i>
+    <span class="load-tip">正在加载评论插件</span>
+</div>
+<script data-pjax>
+  window.KeepCommentPlugin = {}
+  window.KeepCommentPlugin.hideLoading = () => {
+    const cplDom = document.querySelector('.comments-container .comment-plugin-loading')
+    cplDom.style.display = 'none'
+  }
+  window.KeepCommentPlugin.loadFailHandle = () => {
+    window.KeepCommentPlugin.hideLoading()
+    const cpfDom = document.querySelector('.comments-container .comment-plugin-fail')
+    cpfDom.style.display = 'flex'
+    cpfDom.querySelector('.reload').addEventListener('click', () => {
+      window.location.reload()
+    })
+  }
+</script>
+
+        
+            
+
+    <div class="waline-comment-container">
+        <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@waline/client@v2.15.8/dist/waline.css"/>
+        <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@waline/client@v2.15.8/dist/waline-meta.css"/>
+        <div id="waline-comment"></div>
+        <script data-pjax>
+          window.KeepCommentPlugin.walineOptions = JSON.parse('{}'.replace(/&#34;/g, '"'))
+          window.KeepCommentPlugin.walineOptions.el = '#waline-comment'
+          window.KeepCommentPlugin.walineOptions.comment = '.post-comments-count'
+          window.KeepCommentPlugin.walineOptions.serverURL = 'https://comment.daitanyu.top'
+          window.KeepCommentPlugin.walineOptions.lang = 'zh-CN' || 'zh-CN'
+          window.KeepCommentPlugin.walineOptions.reaction = 'false' === 'true'
+        </script>
+
+        
+            <script 
+                    src="//cdn.jsdelivr.net/npm/@waline/client@v2.15.8/dist/waline.js"
+                    async
+                    onerror="window.KeepCommentPlugin.loadFailHandle()"
+            ></script>
+            <script 
+                    async
+            >
+              window.KeepCommentPlugin.initWaline = () => {
+                if (window?.Waline) {
+                  window.Waline.init(window.KeepCommentPlugin.walineOptions)
+                  window.KeepCommentPlugin.hideLoading()
+                } else {
+                  setTimeout(() => {
+                    window.KeepCommentPlugin.initWaline()
+                  }, 1000)
+                }
+              }
+
+              if ('false' === 'true') {
+                setTimeout(() => {
+                  window.KeepCommentPlugin.initWaline()
+                }, 1200)
+              } else {
+                window.addEventListener('DOMContentLoaded', window.KeepCommentPlugin.initWaline)
+              }
+            </script>
+        
+
+        
+    </div>
+
+
+        
+    </div>
+
+
+
+
+
+                
+            </div>
+        </div>
+
+        
+            <div class="pc-post-toc right-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%BF%99%E6%AC%A1%E2%80%9D%E6%BC%8F%E7%9C%8B%E2%80%9D%E5%88%B0%E5%BA%95%E6%98%AF%E6%80%8E%E4%B9%88%E5%8F%91%E7%94%9F%E7%9A%84"><span class="nav-number">1.</span> <span class="nav-text">一、这次”漏看”到底是怎么发生的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E8%AF%84%E5%AE%A1%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%8A%E7%9A%84%E4%B8%80%E4%B8%AA%E7%BB%93%E6%9E%84%E6%80%A7%E7%BC%BA%E5%8F%A3"><span class="nav-number">2.</span> <span class="nav-text">二、评审流水线上的一个结构性缺口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81Lean-%E9%AA%8C%E8%AF%81%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%8C%E5%8F%88%E6%B2%A1%E9%AA%8C%E8%AF%81%E4%BB%80%E4%B9%88"><span class="nav-number">3.</span> <span class="nav-text">三、Lean 验证了什么，又没验证什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%812026-%E5%B9%B4%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81%E6%88%90%E7%BB%A9%E5%8D%95"><span class="nav-number">4.</span> <span class="nav-text">四、2026 年的形式化验证成绩单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AF%B9%E7%A7%91%E7%A0%94%E8%8C%83%E5%BC%8F%E7%9A%84%E4%B8%89%E4%B8%AA%E5%85%B7%E4%BD%93%E5%90%AF%E7%A4%BA"><span class="nav-number">5.</span> <span class="nav-text">五、对科研范式的三个具体启示</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%B0%9A%E6%9C%AA%E8%A7%A3%E5%86%B3%E7%9A%84%E4%B8%89%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="nav-number">6.</span> <span class="nav-text">六、尚未解决的三个问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">7.</span> <span class="nav-text">结语</span></a></li></ol>
+    </div>
+</div>
+
+            </div>
+        
+    </div>
+</div>
+
+
+                
+            </div>
+        </div>
+
+        <div class="page-main-content-bottom border-box">
+            
+<footer class="footer border-box">
+    <div class="copyright-info info-item">
+    &copy;&nbsp;2026
+    
+            &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">YZDR</a>
+        
+    </div>
+
+    <div class="theme-info info-item">
+        由&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;驱动&nbsp;&&nbsp;主题&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+    </div>
+
+    
+
+    
+        <div class="count-info info-item">
+            
+                <span class="count-item border-box word">
+                    <span class="item-type border-box">总字数</span>
+                    <span class="item-value border-box word">157.5k</span>
+                </span>
+            
+
+            
+                <span class="count-item border-box uv">
+                    <span class="item-type border-box">访客数</span>
+                    <span class="item-value border-box uv" id="busuanzi_value_site_uv"></span>
+                </span>
+            
+
+            
+                <span class="count-item border-box pv">
+                    <span class="item-type border-box">访问量</span>
+                    <span class="item-value border-box pv" id="busuanzi_value_site_pv"></span>
+                </span>
+            
+        </div>
+    
+
+    
+        <div class="record-info info-item">
+            
+                
+                    <div class="record-item border-box">
+                        <a class=""
+                           target="_blank"
+                           href="https://beian.miit.gov.cn/"
+                        >
+                            湘ICP备2026001287号
+                        </a>
+                    </div>
+                
+            
+                
+                    <div class="record-item border-box">
+                        <a class=""
+                           target="_blank"
+                           href="https://beian.mps.gov.cn/#/query/webSearch?code=43072302000296"
+                        >
+                            湘公网安备43072302000296号
+                        </a>
+                    </div>
+                
+            
+        </div>
+    
+</footer>
+
+        </div>
+    </div>
+
+    <!-- post tools -->
+    
+        <div class="post-tools right-toc">
+            <div class="post-tools-container border-box">
+    <ul class="post-tools-list border-box">
+        <!-- PC encrypt again -->
+        
+
+        <!-- PC TOC show toggle -->
+        
+            <li class="tools-item flex-center toggle-show-toc">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        <!-- PC go comment -->
+        
+            <li class="tools-item flex-center go-to-comments">
+                <i class="fas fa-comment"></i>
+                <span class="post-comments-count"></span>
+            </li>
+        
+
+        <!-- PC full screen -->
+        <li class="tools-item flex-center full-screen">
+            <i class="fa-solid fa-expand"></i>
+        </li>
+    </ul>
+</div>
+
+        </div>
+    
+
+    <!-- side tools -->
+    <div class="side-tools">
+        <div class="side-tools-container border-box ">
+    <ul class="side-tools-list side-tools-show-handle border-box">
+        <li class="tools-item tool-font-adjust-plus flex-center">
+            <i class="fas fa-search-plus"></i>
+        </li>
+
+        <li class="tools-item tool-font-adjust-minus flex-center">
+            <i class="fas fa-search-minus"></i>
+        </li>
+
+        <!-- toggle mode -->
+        
+            <li class="tools-item tool-toggle-theme-mode flex-center">
+                <i class="fas fa-moon"></i>
+            </li>
+        
+
+        <!-- rss -->
+        
+
+        <!-- to bottom -->
+        <li class="tools-item tool-scroll-to-bottom flex-center">
+            <i class="fas fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="exposed-tools-list border-box">
+        
+            <li class="tools-item toggle-show-toc-tablet flex-center">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        
+            <li class="tools-item go-to-comments-tablet flex-center">
+                <i class="fas fa-comment"></i>
+            </li>
+        
+
+        <li class="tools-item tool-toggle-show flex-center">
+            <i class="fas fa-cog fa-spin"></i>
+        </li>
+
+        <li class="tools-item tool-scroll-to-top flex-center show-arrow">
+            <i class="arrow fas fa-arrow-up"></i>
+            <span class="percent"></span>
+        </li>
+    </ul>
+</div>
+
+    </div>
+
+    <!-- image mask -->
+    <div class="zoom-in-image-mask">
+    <img class="zoom-in-image">
+</div>
+
+
+    <!-- local search -->
+    
+        <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+          <span class="search-input-field-pre">
+            <i class="fas fa-keyboard"></i>
+          </span>
+            <div class="search-input-container">
+                <input autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="off"
+                       placeholder="搜索..."
+                       spellcheck="false"
+                       type="search"
+                       class="search-input"
+                >
+            </div>
+            <span class="close-popup-btn">
+                <i class="fas fa-times"></i>
+            </span>
+        </div>
+        <div id="search-result">
+            <div id="no-result">
+                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+    <!-- tablet toc -->
+    
+        <div class="tablet-post-toc-mask">
+            <div class="tablet-post-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%BF%99%E6%AC%A1%E2%80%9D%E6%BC%8F%E7%9C%8B%E2%80%9D%E5%88%B0%E5%BA%95%E6%98%AF%E6%80%8E%E4%B9%88%E5%8F%91%E7%94%9F%E7%9A%84"><span class="nav-number">1.</span> <span class="nav-text">一、这次”漏看”到底是怎么发生的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E8%AF%84%E5%AE%A1%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%8A%E7%9A%84%E4%B8%80%E4%B8%AA%E7%BB%93%E6%9E%84%E6%80%A7%E7%BC%BA%E5%8F%A3"><span class="nav-number">2.</span> <span class="nav-text">二、评审流水线上的一个结构性缺口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81Lean-%E9%AA%8C%E8%AF%81%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%8C%E5%8F%88%E6%B2%A1%E9%AA%8C%E8%AF%81%E4%BB%80%E4%B9%88"><span class="nav-number">3.</span> <span class="nav-text">三、Lean 验证了什么，又没验证什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%812026-%E5%B9%B4%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81%E6%88%90%E7%BB%A9%E5%8D%95"><span class="nav-number">4.</span> <span class="nav-text">四、2026 年的形式化验证成绩单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AF%B9%E7%A7%91%E7%A0%94%E8%8C%83%E5%BC%8F%E7%9A%84%E4%B8%89%E4%B8%AA%E5%85%B7%E4%BD%93%E5%90%AF%E7%A4%BA"><span class="nav-number">5.</span> <span class="nav-text">五、对科研范式的三个具体启示</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%B0%9A%E6%9C%AA%E8%A7%A3%E5%86%B3%E7%9A%84%E4%B8%89%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="nav-number">6.</span> <span class="nav-text">六、尚未解决的三个问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">7.</span> <span class="nav-text">结语</span></a></li></ol>
+    </div>
+</div>
+
+            </div>
+        </div>
+    
+</main>
+
+
+
+
+
+<!-- common js -->
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/header-shrink.js"></script>
+
+<script src="/js/back2top.js"></script>
+
+<script src="/js/toggle-theme.js"></script>
+
+<script src="/js/code-block.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script src="/js/libs/anime.min.js"></script>
+
+
+<!-- local search -->
+
+    
+<script src="/js/local-search.js"></script>
+
+
+
+<!-- lazyload -->
+
+
+<div class="">
+    <!-- home page -->
+    
+
+    <!-- post page -->
+    
+        <!-- post-helper -->
+        
+<script src="/js/post/post-helper.js"></script>
+
+
+        <!-- toc -->
+        
+            
+<script src="/js/post/toc.js"></script>
+
+        
+
+        <!-- copyright-info -->
+        
+
+        <!-- share -->
+        
+            
+<script src="/js/post/share.js"></script>
+
+        
+    
+
+    <!-- categories page -->
+    
+
+    <!-- links page -->
+    
+
+    <!-- photos page -->
+    
+
+    <!-- tools page -->
+    
+</div>
+
+<!-- mermaid -->
+
+
+<!-- pjax -->
+
+
+
+    
+        
+    
+
+</body>
+</html>
