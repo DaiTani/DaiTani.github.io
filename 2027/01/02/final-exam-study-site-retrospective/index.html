@@ -424,7 +424,7 @@
             
                 <span class="meta-info-item post-update-date">
                     <i class="icon fa-solid fa-file-pen"></i>&nbsp;
-                    <span class="datetime" data-updated="Sat Jan 02 2027 06:36:50 GMT+0000">2027-01-02 14:36:50</span>
+                    <span class="datetime" data-updated="Sat Jan 02 2027 07:12:25 GMT+0000">2027-01-02 15:12:25</span>
                 </span>
             
         
@@ -469,12 +469,12 @@
         
         
             <span class="meta-info-item post-wordcount">
-                <i class="icon fas fa-file-word"></i>&nbsp;<span>1.6k 字</span>
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>2.2k 字</span>
             </span>
         
         
             <span class="meta-info-item post-min2read">
-                <i class="icon fas fa-clock"></i>&nbsp;<span>5 分钟</span>
+                <i class="icon fas fa-clock"></i>&nbsp;<span>7 分钟</span>
             </span>
         
         
@@ -498,25 +498,29 @@
                     
                          <p>期末周之前，我给自己和同学做了一个复习用的学习站。起点很简单：课件很多、题很多、时间很少，希望有一个地方能把知识点、题目、错题和考试信息放在一起，最好还能按科目自动整理。</p>
 <p>一开始我以为这就是一个”题库 + 网页”的小项目，真正做起来才发现，<strong>教育类产品最难的部分不是页面，而是内容结构、判分口径和让人愿意相信的结果。</strong></p>
+<p>这篇文章按”内容是怎么变成系统的”这条线来写：先有资料和结构，再有 AI 和判分，接着是错题与模拟考，最后才是那些上线之后才暴露出来的小问题。</p>
 <h2 id="一、先把资料变成结构"><a href="#一、先把资料变成结构" class="headerlink" title="一、先把资料变成结构"></a>一、先把资料变成结构</h2><p>最开始的资料来源很杂：课件、整理好的笔记、往年题、模拟卷，格式各不相同。如果只是把它们拼成一个页面，用不了多久就会乱掉。所以我们先定了一套内容结构：每门课按章节组织，章节下是知识点；每个知识点关联一定数量的题目；题目有题型、难度和解析；有些课程还分出”及格”和”满绩”两个学习层。</p>
 <p>内容整理完之后，我还写了校验脚本：检查每道题是否挂到了知识点上、模拟卷引用的题目是否存在、章节是否为空、总体结构和蓝图是否对得上。很多时候”看起来整理好了”和”系统能正确使用”之间，差的就是这些不起眼的校验。</p>
 <p>有了结构，后面的事情才顺理成章：学习页可以按知识点查看掌握度，错题本可以按科目和状态筛选，模拟卷可以按蓝图抽题，AI 助教也知道当前课程的内容边界在哪里。</p>
+<p><img   src="/images/daitanyu/03-study-detail.jpg"  alt="知识点学习页：按章节和知识点组织的复习内容"></p>
+<p><em>图：知识点学习页。左侧是章节目录和考点计数，右侧把每个考点的题型、重要程度、公开资料依据和核心内容放在一起，复习时不用在课件和题目之间来回切。</em></p>
+<p>这张页面截图后来被同学夸得最多，其实它背后没有任何花哨的技术：只是把”这一章到底有哪些考点、每个考点要背到什么深度、对应哪些题”摊开放在一屏里。结构清楚之后，学习这件事才变得可以度量。</p>
 <h2 id="二、AI-助教该做什么、不该做什么"><a href="#二、AI-助教该做什么、不该做什么" class="headerlink" title="二、AI 助教该做什么、不该做什么"></a>二、AI 助教该做什么、不该做什么</h2><p>接入大模型之后，我们给 AI 助教划了三条边界。</p>
 <p><strong>第一，回答要有上下文。</strong> 答疑不是问一个孤立的模型问题，而是把当前课程目录、相关知识点、题型模板和真实的学习状态一起交给模型。这样它才能回答”我这一章为什么总是做错”，而不是给一段泛泛而谈的复习建议。</p>
 <p><strong>第二，生成要有约束。</strong> 出题自测可以选题型和题量，系统会随机抽知识点、避开最近出过的题干；模拟考试按科目蓝图现场组卷，如果不希望 AI 出卷，也可以直接使用内置的静态卷。考试进行期间，AI 助教自动隐藏，避免”边考边问”。</p>
-<p><strong>第三，失败要能看见。</strong> 实际运行中，模型输出偶尔会被截断，尤其是生成整卷这种长内容。我们的处理是检测到输出长度到限且解析失败时，自动放大输出额度再重试一轮；如果仍然失败，就明确报错或者回退到静态流程，而不是把残缺内容硬塞给用户。主观题判分也是一样：先按关键词规则给分，AI 语义复核只作为加分项，结果里会标明是哪种判分方式以及评分依据。</p>
-<p>还有一点很重要：AI 说错了就是错了。复习站的用户是要上考场的人，我们宁可在页面上写”本题暂无解析””AI 未响应，已回退到关键词判分”，也不能假装一切正常。</p>
-<h2 id="三、复习也需要反馈和一点游戏感"><a href="#三、复习也需要反馈和一点游戏感" class="headerlink" title="三、复习也需要反馈和一点游戏感"></a>三、复习也需要反馈和一点游戏感</h2><p>单纯刷题很容易疲惫。为了让复习更有节奏，我们后来加了不少反馈机制：每个知识点的掌握度、整体的准备度、错题本、模拟考成绩，还有闯关模式——极速客观题、大题攻坚和章节闯关三个关卡，可以自选题量，有三颗心的规则，也有正确率和速度决定的成绩。</p>
-<p>闯关的排行榜比较麻烦：如果分数完全由客户端上报，很容易失真。最终我们把开局、题目、判分回执和成绩计算都放到了服务端，每次答题先拿判分结果，再提交整局记录；服务端重新计算得分和排名，客户端只负责展示。这样虽然开发量大了不少，但至少榜单上的成绩是可信的。</p>
-<h2 id="四、上线之后，问题才真正出现"><a href="#四、上线之后，问题才真正出现" class="headerlink" title="四、上线之后，问题才真正出现"></a>四、上线之后，问题才真正出现</h2><p>这个项目的大部分时间并没有花在”从零写一个题库”上，而是花在上线之后的修修补补。让我印象最深的几个问题：</p>
-<ul>
-<li>错题本点”重做”后，重做面板出现在列表顶部，而原来的题目卡片还在列表里，同一道题出现两次；如果有延迟的判分请求返回时用户已经切到另一题，结果还会串到上一题上。</li>
-<li>小屏幕下页面元素被挤到屏幕外，侧栏和顶栏互相抢空间；手机上需要单独一套精简布局。</li>
-<li>上传旧版 Office 文档时，系统需要先转换成能解析的格式；大文件上传和全站限速也要处理好，否则一个人上传会拖慢所有人。</li>
-<li>新用户第一次登录不知道该做什么，于是在登录后加了一个选课引导，把新用户带到课程大厅。</li>
-<li>很多看似是”功能”的问题，最后查出来是状态管理和缓存问题：页面改了、资源没更新，或者视图切换时没有清理定时器。</li>
-</ul>
-<p>这些问题单独看都不大，但加起来就是用户对产品的信任感。</p>
+<p><strong>第三，失败要能看见。</strong> 实际运行中，模型输出偶尔会被截断，尤其是生成整卷这种长内容。我们的处理是检测到输出长度到限且解析失败时，自动放大输出额度再重试；如果仍然失败，就如实告诉用户这次没有生成成功，而不是返回一份残缺的卷子。</p>
+<p>这几条看起来是在”限制 AI”，但实际体验恰恰相反：限制越清楚，用户越敢用。大家不会指望 AI 替自己考试，他们需要的是一个随时能问、回答有依据、不会在关键时刻胡说八道的助教。</p>
+<h2 id="三、模拟考、错题本和闯关：让反馈形成闭环"><a href="#三、模拟考、错题本和闯关：让反馈形成闭环" class="headerlink" title="三、模拟考、错题本和闯关：让反馈形成闭环"></a>三、模拟考、错题本和闯关：让反馈形成闭环</h2><p>单纯刷题很容易疲惫。为了让复习更有节奏，我们后来加了不少反馈机制：每个知识点的掌握度、整体的准备度、错题本、模拟考成绩，还有闯关模式——极速客观题、大题攻坚和章节闯关三个关卡，可以自选题量，有三颗心的规则，也有正确率和速度决定的成绩。</p>
+<p><img   src="/images/daitanyu/03-study-result.jpg"  alt="模拟卷成绩解析页"></p>
+<p><em>图：模拟卷交卷后的成绩解析页。总分、各大题得分和目标线差距在最上面，下面逐题列出对错和考点，点开某一题能看到作答、参考答案与解析；错题会自动收入错题本，也可以一键回炉重做。</em></p>
+<p>这张成绩页我改过好几版。最早只显示一个总分，看起来很像考试软件，但用户看完不知道自己下一步该做什么。后来我们把”距离目标线还差多少分””哪些题该先回知识点学习””哪些题应该进错题本”都放进去了，分数才真正变成行动建议。</p>
+<p><img   src="/images/daitanyu/03-study-mistakes.jpg"  alt="错题本：自动收集答错的题目"></p>
+<p><em>图：错题本按科目、状态和考点整理错题。每道题都保留了重做入口和”查看上次作答与答案”，做对之后可以转为”已掌握”，也可以继续原地重做。</em></p>
+<p>错题本是使用频率最高的功能之一，也是 bug 最多的地方：重做面板会遮住原题、判分请求延迟返回时结果会串到另一题上、连点两次会重复提交。我们最后的处理方式是把”当前正在做哪道题”变成一个明确的状态，所有判分响应都要带上题目编号，对不上就直接丢弃——听起来很土，但比任何”聪明”的异步处理都可靠。</p>
+<p>闯关的排行榜则更麻烦：如果分数完全由客户端上报，很容易失真。最终我们把开局、题目、判分回执和成绩计算都放到了服务端，每次答题先拿判分结果，再提交整局记录；服务端重新计算得分和排名，客户端只负责展示。这样虽然开发量大了不少，但至少榜单上的成绩是可信的。</p>
+<h2 id="四、上线之后，问题才真正出现"><a href="#四、上线之后，问题才真正出现" class="headerlink" title="四、上线之后，问题才真正出现"></a>四、上线之后，问题才真正出现</h2><p>这个项目的大部分时间并没有花在”从零写一个题库”上，而是花在了上线之后的修修补补。让我印象最深的几个问题：</p>
+<p>错题本点”重做”后，重做面板出现在列表顶部，而原来的题目卡片还在列表里，同一道题出现两次；小屏幕下页面元素被挤到屏幕外，侧栏和顶栏互相抢空间，手机上需要单独一套精简布局；上传旧版 Office 文档时，系统需要先转换成能解析的格式，大文件上传和全站限速也要处理好，否则一个人上传会拖慢所有人；新用户第一次登录不知道该做什么，于是在登录后加了一个选课引导，把新用户带到课程大厅；还有很多看似是”功能”的问题，最后查出来是状态管理和缓存问题——页面改了、资源没更新，或者视图切换时没有清理定时器。</p>
+<p>这些问题单独看都不大，但加起来就是用户对产品的信任感。有一个同学跟我说过一句话，我记到现在：”功能少一点没关系，但别让我点了没反应。”从那之后，每个异步按钮我们都会检查加载态、失败提示和重试入口。</p>
 <h2 id="五、写在最后"><a href="#五、写在最后" class="headerlink" title="五、写在最后"></a>五、写在最后</h2><p>这个项目让我体会到，”做一个给自己用的工具”和”做一个别人真的在用的产品”是两件事。前者只需要功能跑通，后者要考虑陌生用户会不会迷路、手机能不能用、AI 出错时页面怎么表现、成绩是不是可信、内容会不会过期。</p>
 <p>很幸运有一群同学愿意真的拿它复习，也给我提了很多直接的问题。回头看，这个学习站最大的价值可能不是帮大家多背了几道题，而是让我第一次完整地经历了：<strong>从一个想法，到一份内容规范，再到一个能被许多人使用的在线服务。</strong></p>
 
@@ -719,7 +723,7 @@
             <div class="pc-post-toc right-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%8A%8A%E8%B5%84%E6%96%99%E5%8F%98%E6%88%90%E7%BB%93%E6%9E%84"><span class="nav-number">1.</span> <span class="nav-text">一、先把资料变成结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81AI-%E5%8A%A9%E6%95%99%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88%E3%80%81%E4%B8%8D%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">二、AI 助教该做什么、不该做什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%A4%8D%E4%B9%A0%E4%B9%9F%E9%9C%80%E8%A6%81%E5%8F%8D%E9%A6%88%E5%92%8C%E4%B8%80%E7%82%B9%E6%B8%B8%E6%88%8F%E6%84%9F"><span class="nav-number">3.</span> <span class="nav-text">三、复习也需要反馈和一点游戏感</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%8A%E7%BA%BF%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%97%AE%E9%A2%98%E6%89%8D%E7%9C%9F%E6%AD%A3%E5%87%BA%E7%8E%B0"><span class="nav-number">4.</span> <span class="nav-text">四、上线之后，问题才真正出现</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%8A%8A%E8%B5%84%E6%96%99%E5%8F%98%E6%88%90%E7%BB%93%E6%9E%84"><span class="nav-number">1.</span> <span class="nav-text">一、先把资料变成结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81AI-%E5%8A%A9%E6%95%99%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88%E3%80%81%E4%B8%8D%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">二、AI 助教该做什么、不该做什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%A8%A1%E6%8B%9F%E8%80%83%E3%80%81%E9%94%99%E9%A2%98%E6%9C%AC%E5%92%8C%E9%97%AF%E5%85%B3%EF%BC%9A%E8%AE%A9%E5%8F%8D%E9%A6%88%E5%BD%A2%E6%88%90%E9%97%AD%E7%8E%AF"><span class="nav-number">3.</span> <span class="nav-text">三、模拟考、错题本和闯关：让反馈形成闭环</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%8A%E7%BA%BF%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%97%AE%E9%A2%98%E6%89%8D%E7%9C%9F%E6%AD%A3%E5%87%BA%E7%8E%B0"><span class="nav-number">4.</span> <span class="nav-text">四、上线之后，问题才真正出现</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
     </div>
 </div>
 
@@ -754,7 +758,7 @@
             
                 <span class="count-item border-box word">
                     <span class="item-type border-box">总字数</span>
-                    <span class="item-value border-box word">223.2k</span>
+                    <span class="item-value border-box word">227.1k</span>
                 </span>
             
 
@@ -937,7 +941,7 @@
             <div class="tablet-post-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%8A%8A%E8%B5%84%E6%96%99%E5%8F%98%E6%88%90%E7%BB%93%E6%9E%84"><span class="nav-number">1.</span> <span class="nav-text">一、先把资料变成结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81AI-%E5%8A%A9%E6%95%99%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88%E3%80%81%E4%B8%8D%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">二、AI 助教该做什么、不该做什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%A4%8D%E4%B9%A0%E4%B9%9F%E9%9C%80%E8%A6%81%E5%8F%8D%E9%A6%88%E5%92%8C%E4%B8%80%E7%82%B9%E6%B8%B8%E6%88%8F%E6%84%9F"><span class="nav-number">3.</span> <span class="nav-text">三、复习也需要反馈和一点游戏感</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%8A%E7%BA%BF%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%97%AE%E9%A2%98%E6%89%8D%E7%9C%9F%E6%AD%A3%E5%87%BA%E7%8E%B0"><span class="nav-number">4.</span> <span class="nav-text">四、上线之后，问题才真正出现</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%8A%8A%E8%B5%84%E6%96%99%E5%8F%98%E6%88%90%E7%BB%93%E6%9E%84"><span class="nav-number">1.</span> <span class="nav-text">一、先把资料变成结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81AI-%E5%8A%A9%E6%95%99%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88%E3%80%81%E4%B8%8D%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">二、AI 助教该做什么、不该做什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%A8%A1%E6%8B%9F%E8%80%83%E3%80%81%E9%94%99%E9%A2%98%E6%9C%AC%E5%92%8C%E9%97%AF%E5%85%B3%EF%BC%9A%E8%AE%A9%E5%8F%8D%E9%A6%88%E5%BD%A2%E6%88%90%E9%97%AD%E7%8E%AF"><span class="nav-number">3.</span> <span class="nav-text">三、模拟考、错题本和闯关：让反馈形成闭环</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%8A%E7%BA%BF%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%97%AE%E9%A2%98%E6%89%8D%E7%9C%9F%E6%AD%A3%E5%87%BA%E7%8E%B0"><span class="nav-number">4.</span> <span class="nav-text">四、上线之后，问题才真正出现</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
     </div>
 </div>
 

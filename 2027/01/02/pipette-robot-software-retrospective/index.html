@@ -424,7 +424,7 @@
             
                 <span class="meta-info-item post-update-date">
                     <i class="icon fa-solid fa-file-pen"></i>&nbsp;
-                    <span class="datetime" data-updated="Sat Jan 02 2027 06:36:50 GMT+0000">2027-01-02 14:36:50</span>
+                    <span class="datetime" data-updated="Sat Jan 02 2027 07:12:25 GMT+0000">2027-01-02 15:12:25</span>
                 </span>
             
         
@@ -450,10 +450,10 @@
                             <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/">自动化</a></li>
                         
                     
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%AF%95%E6%96%B9/">毕方</a></li>
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a></li>
                         
                     
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a></li>
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%AF%95%E6%96%B9/">毕方</a></li>
                         
                     
                             <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E7%A7%BB%E6%B6%B2%E6%9C%BA%E5%99%A8%E4%BA%BA/">移液机器人</a></li>
@@ -469,12 +469,12 @@
         
         
             <span class="meta-info-item post-wordcount">
-                <i class="icon fas fa-file-word"></i>&nbsp;<span>1.6k 字</span>
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>2.4k 字</span>
             </span>
         
         
             <span class="meta-info-item post-min2read">
-                <i class="icon fas fa-clock"></i>&nbsp;<span>5 分钟</span>
+                <i class="icon fas fa-clock"></i>&nbsp;<span>7 分钟</span>
             </span>
         
         
@@ -497,33 +497,29 @@
 
                     
                          <p>最近几个月，我一直在和一台移液机器人打交道。</p>
-<p>它外表看起来很简单：几个电机、几根管路、一排泵，按程序把液体从一个孔搬到另一个孔。但真正要把它变成实验室里”能放心用”的设备，需要做的远不止一个控制界面。回头看，这个过程其实分成两条线：一条是让机器<strong>听懂指令、走对位置、安全停下</strong>；另一条是让它进入真实的实验流程——编辑方案、排队任务、暂停恢复、多人协作，甚至断网也能工作。</p>
+<p>第一次站在实验台前看它运行时，我脑子里冒出的念头不是”这东西好先进”，而是很朴素的三个字：别撞了。它外表看起来很简单——几个电机、几根管路、一排泵，按程序把液体从一个孔搬到另一个孔。但真正要把它变成实验室里”能放心用”的设备，需要做的远不止一个控制界面。回头看，这个过程其实分成两条线：一条是让机器<strong>听懂指令、走对位置、安全停下</strong>；另一条是让它进入真实的实验流程——编辑方案、排队任务、暂停恢复、多人协作，甚至断网也能工作。</p>
 <p>这篇文章不展开具体协议和实现细节，只记录这段时间里几个印象最深的拐点。</p>
-<h2 id="一、一字节的差异，表现是”设备没反应”"><a href="#一、一字节的差异，表现是”设备没反应”" class="headerlink" title="一、一字节的差异，表现是”设备没反应”"></a>一、一字节的差异，表现是”设备没反应”</h2><p>最早拿到的资料非常有限：一台设备、一份说明不够完整的旧软件，以及一个已经打包好的控制端。想让自己的程序发出第一条指令，只能一步一步做”证据链”：抓包看数据、反编译对照、用最小指令试探设备反应。</p>
-<p>当时有个特别折磨人的问题：帧看起来完全正确，但设备就是没有反应。查了很久才发现，问题只是几个字节的排列顺序和设备的预期不一致。对写代码的人来说，这只是一个很小的改动；对设备来说，这意味着每一帧都被悄悄丢弃，连报错都不会有。</p>
-<p>这件事之后，我给自己定了一个习惯：<strong>任何和硬件相关的东西，先建立可重复的测试向量</strong>。把已知的输入和期望响应固定下来，以后每次改动都跑一遍。硬件的调试不像网页，刷新一下就能看到结果——它的反馈很慢、代价很高，所以更需要让人工验证变成自动验证。</p>
+<h2 id="一、一字节的差异，表现是”设备没反应”"><a href="#一、一字节的差异，表现是”设备没反应”" class="headerlink" title="一、一字节的差异，表现是”设备没反应”"></a>一、一字节的差异，表现是”设备没反应”</h2><p>最早拿到的资料非常有限：一台设备、一份说明不够完整的旧软件，以及一个已经打包好的控制端。想让自己的程序发出第一条指令，只能一步一步做”证据链”：抓包看数据、反编译对照、用最小指令试探设备反应。那段时间最常做的事情不是写代码，而是盯着串口日志猜”它到底收没收到”。</p>
+<p>当时有个特别折磨人的问题：帧看起来完全正确，但设备就是没有反应。校验位对、帧头对、长度也对，可机器像没插电一样沉默。查了很久才发现，问题只是几个字节的排列顺序和设备的预期不一致。对写代码的人来说，这只是一个很小的改动；对设备来说，这意味着每一帧都被悄悄丢弃，连报错都不会有。</p>
+<p>这件事之后，我给自己定了一个习惯：<strong>任何和硬件相关的东西，先建立可重复的测试向量。</strong> 把已知的输入和期望响应固定下来，以后每次改动都跑一遍。硬件的调试不像网页，刷新一下就能看到结果——它的反馈很慢、代价很高，所以更需要让人工验证变成自动验证。后来这套测试向量也真的救过我们：某次为了兼容新固件调整了组帧逻辑，旧指令的回归测试立刻红了一行，把问题拦在了上机之前。</p>
 <h2 id="二、数学算得对，不等于机器走得对"><a href="#二、数学算得对，不等于机器走得对" class="headerlink" title="二、数学算得对，不等于机器走得对"></a>二、数学算得对，不等于机器走得对</h2><p>移液机器人有多个运动轴，要控制末端移动到指定孔位，需要做运动学反解。模型公式本身并不复杂，但同一个末端坐标，可能存在几组不同的关节解。</p>
-<p>我们最初选的那组解，在纸面上完美符合目标位置，实际运行时却让两臂朝彼此逼近，最后卡死。后来对照机器的真实装配方式，换成了另一组分支，才恢复正常的运动方向。</p>
-<p>这个坑让我印象很深：<strong>模型推导只是第一步，物理世界还有装配方向、限位、碰撞和容差。</strong> 机器人软件不能只回答”理论位置在哪里”，还要回答”这台具体的机器能不能安全地到达那里”。同理，电机的原厂标定参数也不应该自己拍脑袋填——能从设备里读回来的，就不要靠猜；每个参数都要有来源、有版本、有验证记录。</p>
-<h2 id="三、从”能点动”到”能实验”"><a href="#三、从”能点动”到”能实验”" class="headerlink" title="三、从”能点动”到”能实验”"></a>三、从”能点动”到”能实验”</h2><p>让机器人动起来只是开始。实验室里真正的需求不是单步点动，而是把一个完整的实验流程交给系统去执行：选板型、设区域、选液体、定体积、安排加液顺序、配置清洗收尾，然后一键下发。</p>
-<p>于是后面做的事情逐渐变成了一套平台化的软件：</p>
-<ul>
-<li><strong>实验方案</strong>从零散指令变成结构化的对象，可以保存、复用、校验和预览；</li>
-<li><strong>任务执行</strong>有了明确的排队、暂停、继续、停止和急停状态，每条指令都能追溯；</li>
-<li><strong>网页控制台</strong>和<strong>桌面客户端</strong>同时存在：前者方便协作和查看，后者贴近设备、能在现场操作；</li>
-<li><strong>离线本机方案</strong>让没有外网的环境也能继续工作——客户端把方案发给本机代理，在本地完成编译和执行；</li>
-<li>设备端的缓存在重启后不丢失，否则断网恢复后系统会”忘记”某个通道对应什么液体；</li>
-<li>页面上的按钮、状态、日志都尽量做到诚实：不能执行的情况直接说明原因，而不是静默失败。</li>
-</ul>
-<p>当软件从工具变成平台，最大的变化是责任变了。以前只要能发出指令就行；后来要考虑别人正在使用设备、要考虑任务被中断怎么办、要考虑实验进行到一半时网络断了怎么办。</p>
-<h2 id="四、对安全保持敬畏"><a href="#四、对安全保持敬畏" class="headerlink" title="四、对安全保持敬畏"></a>四、对安全保持敬畏</h2><p>和生物实验沾边的自动化，安全永远是绕不过去的。我们后来花了不少时间处理一些看起来”不性感”的细节：</p>
-<ul>
-<li>暂停必须真的停在安全位置，急停必须立刻生效，而且恢复要经过确认；</li>
-<li>演练模式下触发急停后，也要能正常复位，不能让操作者被迫重启整个程序；</li>
-<li>空闲一段时间后自动释放电机、防止设备长时间保持受力状态；</li>
-<li>通道切换、到位确认、清洗和回吸这些步骤，宁可多校验一次，也不带着不确定继续走；</li>
-<li>操作日志、方案版本和运行状态要能对得上，出了问题能回放、能定位。</li>
-</ul>
+<p>我们最初选的那组解，在纸面上完美符合目标位置，实际运行时却让两臂朝彼此逼近，最后卡死。当时第一反应是”公式推导错了”，又把推导从头核了一遍，结果每个符号都没问题。后来对照机器的真实装配方式，换成了另一组分支，才恢复正常的运动方向。那一刻我才真正理解：<strong>模型推导只是第一步，物理世界还有装配方向、限位、碰撞和容差。</strong> 机器人软件不能只回答”理论位置在哪里”，还要回答”这台具体的机器能不能安全地到达那里”。</p>
+<p>同一个道理后来反复出现：电机原厂手册里的方向定义和实际接线不一定一致，某个轴在软件里是”正转”，到机器上可能是向后退；有些位置明明解存在，却会撞到机架或超出软限位。于是我们在运动层之外又加了一圈边界检查——先判断目标是否在允许范围内，再决定要不要下发。界面上得到的可能只是一句”目标超出安全范围”，但它背后是把一次可能的撞机变成了一个可以解释的拒绝。</p>
+<h2 id="三、先让”服务”把设备状态说清楚"><a href="#三、先让”服务”把设备状态说清楚" class="headerlink" title="三、先让”服务”把设备状态说清楚"></a>三、先让”服务”把设备状态说清楚</h2><p>硬件项目做久了会发现，真正难的不是”怎么让设备动”，而是”怎么让所有部分对同一件事有同一个认知”。</p>
+<p>早期我们把串口读写直接放在界面进程里，结果是页面一刷新、窗口一重开，串口就被占用了；有时界面上显示着”已连接”，设备其实已经掉线。后来我们把设备服务单独拆出来：它独占串口、执行指令、向服务端上报状态，界面只负责展示和发任务。谁在用什么状态、串口有没有打开、设备有没有配对、参数有没有标定，这些信息都收口到一处。</p>
+<p><img   src="/images/daitanyu/01-bifang-client.jpg"  alt="生物自动化实验平台客户端维护页：设备服务未运行时的手动启动入口"></p>
+<p><em>图：客户端维护页。设备服务还没有启动时，页面不会假装已经连上设备，而是把”启动设备服务、打开目录、配置文件”三个入口摆在最显眼的位置。</em></p>
+<p>这个设计带来的第一个变化，是页面终于可以”诚实”了。没连上就显示未连接，没注册就显示未注册，没标定就明确禁止绝对定位，而不是给一个看起来正常的状态灯。维护页里那几块区域——设备服务、配对、串口与运行时——看起来朴素，但它们对应的都是现场最容易出错的地方。</p>
+<p><img   src="/images/daitanyu/01-bifang-agent.jpg"  alt="维护页：设备服务、配对与串口状态"></p>
+<p><em>图：维护页把设备服务、配对、串口与运行时、自动外观和运行日志放在同一屏里。界面里明确写着：配对码只在网页端按需生成（8 位、24 小时内有效、只能用一次），客户端既不保存、也不要求输入任何管理员账号密码。</em></p>
+<p>我印象很深的是”配对”这一段：为了安全，客户端不保存、也不要求输入任何管理员账号密码；配对码由网页端按需生成，8 位、24 小时内有效、只能用一次，机器拿到的是只属于自己的密钥。对实验室来说，这意味着设备可以被”交出去”而不必把后台账号也交出去。</p>
+<h2 id="四、从”发对一条指令”到”跑完一整块板”"><a href="#四、从”发对一条指令”到”跑完一整块板”" class="headerlink" title="四、从”发对一条指令”到”跑完一整块板”"></a>四、从”发对一条指令”到”跑完一整块板”</h2><p>当单条指令已经稳定，新的问题自然变成：怎么让一整轮实验可靠地跑完？一块 96 孔板，几十个孔、多种液体、不同的体积和顺序，如果还靠人逐条拼指令，协议再稳也没有意义。</p>
+<p>所以我们逐渐把平台做成了”方案 → 队列 → 执行 → 记录”的一条线。方案库里可以编辑板型、孔位和加液步骤，也可以让 AI 生成一份结构化配方；下发后进入多用户按设备排队的任务队列，执行时能看到每个孔的实时状态和已完成的步骤。界面上的孔板可视化会按方案、批次和孔位显示液体类别和状态，必要时还能导出成图片或动画，方便复盘。</p>
+<p><img   src="/images/daitanyu/01-bifang-plateview.jpg"  alt="孔板可视化：96 孔板的方案、批次和状态"></p>
+<p><em>图：平台里的 96 孔板可视化（演示方案）。每个孔显示液体类别和体积，上方可以切换方案、板型、批次和回放进度。</em></p>
+<p><img   src="/images/daitanyu/01-bifang-plate.jpg"  alt="一次优化实验生成的 96 孔排布图"></p>
+<p><em>图：一次真实优化实验生成的 96 孔板排布。格子里的数字是配方编号，B 表示空白，C 表示中心点——实验方案最终要落到这样一张具体的孔位图上。</em></p>
+<p>再往后，问题就变成了”出错了怎么办”。暂停必须真的停在安全位置，急停必须立刻生效，而且恢复要经过确认；演练模式下触发急停后，也要能正常复位，不能让操作者被迫重启整个程序；空闲一段时间后自动释放电机，防止设备长时间保持受力状态；通道切换、到位确认、清洗和回吸这些步骤，宁可多校验一次，也不带着不确定继续走；操作日志、方案版本和运行状态要能对得上，出了问题能回放、能定位。</p>
 <p>这些机制在演示视频里看不到，但在真实实验里决定了操作者敢不敢把设备单独留在那里跑完一整套流程。</p>
 <h2 id="五、写在最后"><a href="#五、写在最后" class="headerlink" title="五、写在最后"></a>五、写在最后</h2><p>做硬件相关的软件，最贵的成本不是代码量，而是每一次”以为对了”。</p>
 <p>一个界面可以两天写完，但要让它在现场连续稳定地运行，需要协议测试、运动学校验、参数来源管理、异常恢复和大量现场验证。很感谢那段时间一起测试设备、反馈问题的老师和同学，很多问题都是在真实机器上跑出来的，不是想出来的。</p>
@@ -544,11 +540,11 @@
                                     </li>
                                 
                                     <li class="tag-item border-box">
-                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E6%AF%95%E6%96%B9/">毕方</a>
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a>
                                     </li>
                                 
                                     <li class="tag-item border-box">
-                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a>
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E6%AF%95%E6%96%B9/">毕方</a>
                                     </li>
                                 
                                     <li class="tag-item border-box">
@@ -728,7 +724,7 @@
             <div class="pc-post-toc right-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%80%E5%AD%97%E8%8A%82%E7%9A%84%E5%B7%AE%E5%BC%82%EF%BC%8C%E8%A1%A8%E7%8E%B0%E6%98%AF%E2%80%9D%E8%AE%BE%E5%A4%87%E6%B2%A1%E5%8F%8D%E5%BA%94%E2%80%9D"><span class="nav-number">1.</span> <span class="nav-text">一、一字节的差异，表现是”设备没反应”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%95%B0%E5%AD%A6%E7%AE%97%E5%BE%97%E5%AF%B9%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E6%9C%BA%E5%99%A8%E8%B5%B0%E5%BE%97%E5%AF%B9"><span class="nav-number">2.</span> <span class="nav-text">二、数学算得对，不等于机器走得对</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BB%8E%E2%80%9D%E8%83%BD%E7%82%B9%E5%8A%A8%E2%80%9D%E5%88%B0%E2%80%9D%E8%83%BD%E5%AE%9E%E9%AA%8C%E2%80%9D"><span class="nav-number">3.</span> <span class="nav-text">三、从”能点动”到”能实验”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%AF%B9%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8C%81%E6%95%AC%E7%95%8F"><span class="nav-number">4.</span> <span class="nav-text">四、对安全保持敬畏</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%80%E5%AD%97%E8%8A%82%E7%9A%84%E5%B7%AE%E5%BC%82%EF%BC%8C%E8%A1%A8%E7%8E%B0%E6%98%AF%E2%80%9D%E8%AE%BE%E5%A4%87%E6%B2%A1%E5%8F%8D%E5%BA%94%E2%80%9D"><span class="nav-number">1.</span> <span class="nav-text">一、一字节的差异，表现是”设备没反应”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%95%B0%E5%AD%A6%E7%AE%97%E5%BE%97%E5%AF%B9%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E6%9C%BA%E5%99%A8%E8%B5%B0%E5%BE%97%E5%AF%B9"><span class="nav-number">2.</span> <span class="nav-text">二、数学算得对，不等于机器走得对</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%88%E8%AE%A9%E2%80%9D%E6%9C%8D%E5%8A%A1%E2%80%9D%E6%8A%8A%E8%AE%BE%E5%A4%87%E7%8A%B6%E6%80%81%E8%AF%B4%E6%B8%85%E6%A5%9A"><span class="nav-number">3.</span> <span class="nav-text">三、先让”服务”把设备状态说清楚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BB%8E%E2%80%9D%E5%8F%91%E5%AF%B9%E4%B8%80%E6%9D%A1%E6%8C%87%E4%BB%A4%E2%80%9D%E5%88%B0%E2%80%9D%E8%B7%91%E5%AE%8C%E4%B8%80%E6%95%B4%E5%9D%97%E6%9D%BF%E2%80%9D"><span class="nav-number">4.</span> <span class="nav-text">四、从”发对一条指令”到”跑完一整块板”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
     </div>
 </div>
 
@@ -763,7 +759,7 @@
             
                 <span class="count-item border-box word">
                     <span class="item-type border-box">总字数</span>
-                    <span class="item-value border-box word">223.2k</span>
+                    <span class="item-value border-box word">227.1k</span>
                 </span>
             
 
@@ -946,7 +942,7 @@
             <div class="tablet-post-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%80%E5%AD%97%E8%8A%82%E7%9A%84%E5%B7%AE%E5%BC%82%EF%BC%8C%E8%A1%A8%E7%8E%B0%E6%98%AF%E2%80%9D%E8%AE%BE%E5%A4%87%E6%B2%A1%E5%8F%8D%E5%BA%94%E2%80%9D"><span class="nav-number">1.</span> <span class="nav-text">一、一字节的差异，表现是”设备没反应”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%95%B0%E5%AD%A6%E7%AE%97%E5%BE%97%E5%AF%B9%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E6%9C%BA%E5%99%A8%E8%B5%B0%E5%BE%97%E5%AF%B9"><span class="nav-number">2.</span> <span class="nav-text">二、数学算得对，不等于机器走得对</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BB%8E%E2%80%9D%E8%83%BD%E7%82%B9%E5%8A%A8%E2%80%9D%E5%88%B0%E2%80%9D%E8%83%BD%E5%AE%9E%E9%AA%8C%E2%80%9D"><span class="nav-number">3.</span> <span class="nav-text">三、从”能点动”到”能实验”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%AF%B9%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8C%81%E6%95%AC%E7%95%8F"><span class="nav-number">4.</span> <span class="nav-text">四、对安全保持敬畏</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%80%E5%AD%97%E8%8A%82%E7%9A%84%E5%B7%AE%E5%BC%82%EF%BC%8C%E8%A1%A8%E7%8E%B0%E6%98%AF%E2%80%9D%E8%AE%BE%E5%A4%87%E6%B2%A1%E5%8F%8D%E5%BA%94%E2%80%9D"><span class="nav-number">1.</span> <span class="nav-text">一、一字节的差异，表现是”设备没反应”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%95%B0%E5%AD%A6%E7%AE%97%E5%BE%97%E5%AF%B9%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E6%9C%BA%E5%99%A8%E8%B5%B0%E5%BE%97%E5%AF%B9"><span class="nav-number">2.</span> <span class="nav-text">二、数学算得对，不等于机器走得对</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%88%E8%AE%A9%E2%80%9D%E6%9C%8D%E5%8A%A1%E2%80%9D%E6%8A%8A%E8%AE%BE%E5%A4%87%E7%8A%B6%E6%80%81%E8%AF%B4%E6%B8%85%E6%A5%9A"><span class="nav-number">3.</span> <span class="nav-text">三、先让”服务”把设备状态说清楚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BB%8E%E2%80%9D%E5%8F%91%E5%AF%B9%E4%B8%80%E6%9D%A1%E6%8C%87%E4%BB%A4%E2%80%9D%E5%88%B0%E2%80%9D%E8%B7%91%E5%AE%8C%E4%B8%80%E6%95%B4%E5%9D%97%E6%9D%BF%E2%80%9D"><span class="nav-number">4.</span> <span class="nav-text">四、从”发对一条指令”到”跑完一整块板”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、写在最后</span></a></li></ol>
     </div>
 </div>
 

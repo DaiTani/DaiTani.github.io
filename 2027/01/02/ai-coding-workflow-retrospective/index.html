@@ -424,7 +424,7 @@
             
                 <span class="meta-info-item post-update-date">
                     <i class="icon fa-solid fa-file-pen"></i>&nbsp;
-                    <span class="datetime" data-updated="Sat Jan 02 2027 06:36:50 GMT+0000">2027-01-02 14:36:50</span>
+                    <span class="datetime" data-updated="Sat Jan 02 2027 07:12:25 GMT+0000">2027-01-02 15:12:25</span>
                 </span>
             
         
@@ -450,9 +450,6 @@
                             <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/">多智能体</a></li>
                         
                     
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a></li>
-                        
-                    
                             <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/opencode/">opencode</a></li>
                         
                     
@@ -462,6 +459,9 @@
                             <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">工程实践</a></li>
                         
                     
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a></li>
+                        
+                    
                 </ul>
             </span>
         
@@ -469,12 +469,12 @@
         
         
             <span class="meta-info-item post-wordcount">
-                <i class="icon fas fa-file-word"></i>&nbsp;<span>1.3k 字</span>
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>1.6k 字</span>
             </span>
         
         
             <span class="meta-info-item post-min2read">
-                <i class="icon fas fa-clock"></i>&nbsp;<span>4 分钟</span>
+                <i class="icon fas fa-clock"></i>&nbsp;<span>5 分钟</span>
             </span>
         
         
@@ -505,17 +505,15 @@
 <p>对于确实需要复杂算法或疑难问题定位的部分，我会让不同的模型交叉验证，而不是只相信一个模型的判断。</p>
 <h2 id="三、写完不算完：异构交叉审查"><a href="#三、写完不算完：异构交叉审查" class="headerlink" title="三、写完不算完：异构交叉审查"></a>三、写完不算完：异构交叉审查</h2><p>这是这两个月里我觉得最值钱的一步。</p>
 <p>每个稍大的功能写完后，我会把改动交给另一个模型做只读审查，要求它按”阻塞 &#x2F; 严重 &#x2F; 建议”分级列出问题。很多时候，同一个模型自己检查会说”看起来没问题”，换个视角却能发现权限漏了、边界没处理、状态没清理、测试没覆盖到真实路径。</p>
-<p>尤其是在下面这些地方，交叉审查抓到过不少真问题：</p>
-<ul>
-<li>权限判断只在主路径存在，某个旁路接口漏了；</li>
-<li>前端提交时假定某个请求一定成功，失败后状态没有恢复；</li>
-<li>数据导入时没有处理列名、单位或者索引不一致的情况；</li>
-<li>页面改完以后，旧缓存或旧样式还在，导致布局错乱；</li>
-<li>发布清单里漏掉了一个文件，或者旧版本的产物被覆盖了。</li>
-</ul>
+<p>在下面这些地方，交叉审查抓到过不少真问题：权限判断只在主路径存在，某个旁路接口漏了；前端提交时假定某个请求一定成功，失败后状态没有恢复；数据导入时没有处理列名、单位或者索引不一致的情况；页面改完以后，旧缓存或旧样式还在，导致布局错乱；发布清单里漏掉了一个文件，或者旧版本的产物被覆盖了。</p>
+<p>有一次印象特别深：学习站的模考自动保存功能写完后，审查模型给出的结论是 <strong>P0 为零，但有一个 P1</strong>——每次进行中的保存都是独立的请求，服务端虽然收到了版本号，却没有真正拿它做校验，于是并发保存可能用旧答案覆盖新答案，交卷时也可能用过期数据判分。这个问题在本地手点是复现不出来的，因为一次只点一个按钮；但网络稍慢或者两个标签页同时打开，就会发生。</p>
+<p><img   src="/images/daitanyu/08-workflow-review.jpg"  alt="只读交叉审查输出节选"></p>
+<p><em>图：一次真实只读审查的结论（按原始输出节选整理为终端视图）。P0 为零，但列出了 1 个 P1 与 5 个 P2，并标注了具体文件和行号。审查过程不修改任何文件，只负责发现问题。</em></p>
 <p>审查发现问题后，不是简单记下来，而是打回去修，修完再验证。只有没有阻塞和严重问题，才进入发布环节。</p>
 <h2 id="四、测试和构建是最后的门禁"><a href="#四、测试和构建是最后的门禁" class="headerlink" title="四、测试和构建是最后的门禁"></a>四、测试和构建是最后的门禁</h2><p>AI 生成的代码里，最容易出问题的地方往往不是主体逻辑，而是那些”看起来不显眼”的细节：导入路径、样式冲突、并发请求、空数据状态、超长文本、移动端布局。</p>
 <p>所以我的验收标准慢慢变成了硬性命令：类型检查、单元测试、端到端测试、生产构建，必须真的跑过而且退出码为 0。很多问题在”读代码”时发现不了，一运行就暴露了。把这些检查自动化之后，每次改动都有一张可以信任的底牌。</p>
+<p><img   src="/images/daitanyu/08-workflow-tests.jpg"  alt="真实验收脚本输出节选"></p>
+<p><em>图：一次上线后的验收脚本真实输出（节选）。除了本地测试，还会把线上静态资源的响应状态和 MD5 与暂存版本逐一比对，检查登录页、公开统计接口的权限边界、领奖接口的幂等性，最后汇总为 60 项通过、0 项失败。</em></p>
 <p>当然，测试不是万能的。真实世界里的使用方式千奇百怪，线上反馈往往能给出新的测试用例。比较好的做法是：<strong>每修一个 bug，就补一条能复现它的测试。</strong></p>
 <h2 id="五、交付不止是代码"><a href="#五、交付不止是代码" class="headerlink" title="五、交付不止是代码"></a>五、交付不止是代码</h2><p>做得多了以后，我越来越重视项目的”收尾”：环境变量要有示例文件，不能把密钥写进代码；部署要有配置文件和脚本；重要数据改动前先备份；上线后要真的打开页面看一眼，而不是假设推送成功就结束了。</p>
 <p>AI 可以帮我们写文档、整理部署步骤、生成检查清单，但最终按下发布按钮、对结果负责的仍然是人。</p>
@@ -537,10 +535,6 @@
                                     </li>
                                 
                                     <li class="tag-item border-box">
-                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a>
-                                    </li>
-                                
-                                    <li class="tag-item border-box">
                                         <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/opencode/">opencode</a>
                                     </li>
                                 
@@ -550,6 +544,10 @@
                                 
                                     <li class="tag-item border-box">
                                         <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">工程实践</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a>
                                     </li>
                                 
                             </ul>
@@ -740,7 +738,7 @@
             
                 <span class="count-item border-box word">
                     <span class="item-type border-box">总字数</span>
-                    <span class="item-value border-box word">223.2k</span>
+                    <span class="item-value border-box word">227.1k</span>
                 </span>
             
 

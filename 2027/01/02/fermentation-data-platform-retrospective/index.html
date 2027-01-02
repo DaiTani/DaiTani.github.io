@@ -424,7 +424,7 @@
             
                 <span class="meta-info-item post-update-date">
                     <i class="icon fa-solid fa-file-pen"></i>&nbsp;
-                    <span class="datetime" data-updated="Sat Jan 02 2027 06:36:50 GMT+0000">2027-01-02 14:36:50</span>
+                    <span class="datetime" data-updated="Sat Jan 02 2027 07:12:25 GMT+0000">2027-01-02 15:12:25</span>
                 </span>
             
         
@@ -447,10 +447,10 @@
             <span class="post-tag meta-info-item border-box">
                 <ul class="post-tag-ul">
                     
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%BF%A1/">数据可信</a></li>
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a></li>
                         
                     
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a></li>
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%BF%A1/">数据可信</a></li>
                         
                     
                             <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E5%8F%91%E9%85%B5%E5%B7%A5%E7%A8%8B/">发酵工程</a></li>
@@ -469,12 +469,12 @@
         
         
             <span class="meta-info-item post-wordcount">
-                <i class="icon fas fa-file-word"></i>&nbsp;<span>1.4k 字</span>
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>1.9k 字</span>
             </span>
         
         
             <span class="meta-info-item post-min2read">
-                <i class="icon fas fa-clock"></i>&nbsp;<span>4 分钟</span>
+                <i class="icon fas fa-clock"></i>&nbsp;<span>6 分钟</span>
             </span>
         
         
@@ -499,23 +499,19 @@
                          <p>前段时间，我重新整理了一个面向实验室小罐发酵的数据平台。做的过程中，我反复想起更早以前做 Smart Fermenter 时的一个教训：当时我们花了很多时间调模型，最后发现真正的问题根本不在模型结构上，而在数据本身。</p>
 <p>所以这一次，我给平台定的第一句话不是”提高预测精度”，而是：<strong>先解决数据能不能信。</strong></p>
 <h2 id="一、先问三个问题：从哪来、怎么标、怎么验"><a href="#一、先问三个问题：从哪来、怎么标、怎么验" class="headerlink" title="一、先问三个问题：从哪来、怎么标、怎么验"></a>一、先问三个问题：从哪来、怎么标、怎么验</h2><p>做发酵数据，最大的诱惑是拿到一份历史批次表格，直接切分训练集和测试集，然后看 R²。但如果把同一个批次的数据同时放进训练集和测试集，模型只需要”认出”这个批次，就能给出很好看的分数。</p>
-<p>这次我们做了几件事：</p>
-<ul>
-<li>用<strong>留一批次交叉验证</strong>代替随机切分，确保测试集是模型没见过的批次；</li>
-<li>专门写一个对照实验，展示如果允许数据泄漏，原来的”高精度”是怎么来的；</li>
-<li>把在线能拿到的特征和离线化验才有的数据严格分开，构造特征时如果混入离线量就直接报错；</li>
-<li>给每条历史数据标记质量等级——哪些是实测、哪些是插值、哪些是 OCR 识别得到的，让上游使用者知道自己在用什么。</li>
-</ul>
+<p>这次我们做了几件事：用<strong>留一批次交叉验证</strong>代替随机切分，确保测试集是模型没见过的批次；专门写一个对照实验，展示如果允许数据泄漏，原来的”高精度”是怎么来的；把在线能拿到的特征和离线化验才有的数据严格分开，构造特征时如果混入离线量就直接报错；给每条历史数据标记质量等级——哪些是实测、哪些是插值、哪些是 OCR 识别得到的，让上游使用者知道自己在用什么。</p>
 <p>这些工作看起来不像”算法”，但它们决定了后面的模型结论是不是真的。</p>
+<p>把历史批次的曲线叠在一起看，才会直观地理解”批次差异”到底有多大。下面这张图里是十个不同批次的 OD600 生长曲线：有的批次适应期很短、很快冲进对数期，有的批次起步慢半拍、后期才追上来，还有的批次在平台期出现了回落。<strong>如果随机切分数据，模型完全可以靠记住某条曲线的形状来”预测”，而它其实什么都没学会。</strong></p>
+<p><img   src="/images/daitanyu/06-ferment-od.jpg"  alt="十个历史批次的 OD600 生长曲线"></p>
+<p><em>图：十个历史批次的 OD600 随时间的生长曲线（纵轴为对数刻度）。批次之间的迟滞期、比生长速率和最终生物量差异都很大，这也是坚持留一批次交叉验证的原因。</em></p>
 <h2 id="二、硬件装上去了，不等于读数有意义"><a href="#二、硬件装上去了，不等于读数有意义" class="headerlink" title="二、硬件装上去了，不等于读数有意义"></a>二、硬件装上去了，不等于读数有意义</h2><p>实验室里经常出现这种情况：传感器装好了，数据也采回来了，但读数其实是设备原始计数，没有标定，或者标定已经过期。</p>
 <p>所以在平台里，每个设备、每个通道都需要登记，只有通过标定的通道才允许进入特征构造。在线浊度这类容易饱和的指标，超过测量范围时系统返回空值，由上层降级为趋势或状态判断，而不是继续给绝对值。</p>
-<p>还有几个细节也很有意思：</p>
-<ul>
-<li>取样和连续回路要分开记账，取样会消耗体积，因此需要先算体积预算，防止不知不觉把罐抽干；</li>
-<li>流通池如果漏了冲洗步骤，读数可能看起来”正常”，但其实是上一次的残留，所以检测流程强制包含读数、冲洗和吹空，并检查相邻读数变化是否过小；</li>
-<li>窗片结垢会让零点持续单向漂移，系统应该能检测到这种漂移并拒绝输出；</li>
-<li>停泵以后不能拿旧数据一直插值，系统会统计在线率和数据空洞，中断太久就直接拒绝。</li>
-</ul>
+<p>pH 和搅拌曲线能说明另一件事：<strong>曲线不是历史记录，而是当时控制行为的结果。</strong> 多批次 pH 大部分时间被控制在 6.9 附近，中途出现阶段性的脉冲调节，个别批次下探到 6.8 又被拉回；搅拌转速在 200 到 1600 左右来回调节，有些时间段明显贴着上限运行。如果不知道这是控制回路在动作，只看数据很容易把”控制器在纠偏”误当成”发酵过程本身的变化”，拿去训练模型就会学到假的相关性。</p>
+<p><img   src="/images/daitanyu/06-ferment-ph.jpg"  alt="十个历史批次的 pH 曲线"></p>
+<p><em>图：十个批次的 pH 记录。大部分时间稳定在 6.9 附近，部分批次出现明显的加碱&#x2F;加酸调节脉冲。控制动作本身会改变过程变量，特征工程必须知道哪些波动来自控制回路。</em></p>
+<p><img   src="/images/daitanyu/06-ferment-stirrer.jpg"  alt="十个历史批次的搅拌转速曲线"></p>
+<p><em>图：同一批次的搅拌转速记录。转速在较宽范围内频繁调节，部分时段触及上限。平台会把这些控制量连同通道标定状态一起记录，而不是只保存读数。</em></p>
+<p>还有几个细节也很有意思：取样和连续回路要分开记账，取样会消耗体积，因此需要先算体积预算，防止不知不觉把罐抽干；流通池如果漏了冲洗步骤，读数可能看起来”正常”，但其实是上一次的残留，所以检测流程强制包含读数、冲洗和吹空，并检查相邻读数变化是否过小；窗片结垢会让零点持续单向漂移，系统应该能检测到这种漂移并拒绝输出；停泵以后不能拿旧数据一直插值，系统会统计在线率和数据空洞，中断太久就直接拒绝。</p>
 <p>这些规则加在一起，让平台具备了”拒绝”的能力。对实验数据来说，这比多一个漂亮图表更重要。</p>
 <h2 id="三、从点预测到区间预测"><a href="#三、从点预测到区间预测" class="headerlink" title="三、从点预测到区间预测"></a>三、从点预测到区间预测</h2><p>早期的发酵预测界面通常会给出一个数，比如”再培养 5 小时，产物浓度会达到多少”。现场的人很难判断这个数有多可信。</p>
 <p>后来我们把输出统一成带区间的形式：预测值、上下界、置信度和可用状态。当锚点数量不够、距离上次采样太久，或者数据只覆盖很窄的范围时，系统不强行给点预测，而是只给趋势或者直接拒绝。</p>
@@ -537,11 +533,11 @@
                             <ul class="post-tags-box border-box">
                                 
                                     <li class="tag-item border-box">
-                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%BF%A1/">数据可信</a>
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a>
                                     </li>
                                 
                                     <li class="tag-item border-box">
-                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">项目复盘</a>
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%BF%A1/">数据可信</a>
                                     </li>
                                 
                                     <li class="tag-item border-box">
@@ -760,7 +756,7 @@
             
                 <span class="count-item border-box word">
                     <span class="item-type border-box">总字数</span>
-                    <span class="item-value border-box word">223.2k</span>
+                    <span class="item-value border-box word">227.1k</span>
                 </span>
             
 

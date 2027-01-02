@@ -424,7 +424,7 @@
             
                 <span class="meta-info-item post-update-date">
                     <i class="icon fa-solid fa-file-pen"></i>&nbsp;
-                    <span class="datetime" data-updated="Sat Jan 02 2027 06:36:50 GMT+0000">2027-01-02 14:36:50</span>
+                    <span class="datetime" data-updated="Sat Jan 02 2027 07:12:25 GMT+0000">2027-01-02 15:12:25</span>
                 </span>
             
         
@@ -469,12 +469,12 @@
         
         
             <span class="meta-info-item post-wordcount">
-                <i class="icon fas fa-file-word"></i>&nbsp;<span>1.7k 字</span>
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>2.3k 字</span>
             </span>
         
         
             <span class="meta-info-item post-min2read">
-                <i class="icon fas fa-clock"></i>&nbsp;<span>5 分钟</span>
+                <i class="icon fas fa-clock"></i>&nbsp;<span>7 分钟</span>
             </span>
         
         
@@ -502,30 +502,27 @@
 <p>在小研里，一个研究问题进入系统后，先要界定它”能回答到什么范围”，再去做检索和证据梳理。系统会区分哪些结论有证据支持，哪些只是候选假设，哪些还存在争议或替代解释；在输出研究报告之前，有一个发布门控，只有在证据、范围和引用都对得上时，才标记为”可以交付”或者”带局限地交付”，否则就明确告诉用户缺少什么。</p>
 <p>这个设计一开始让我觉得有点”不讨喜”：用户希望看到一个结论，系统却说”证据不足”。但做科研的人都知道，一个诚实标注局限性的结果，比一个语气肯定却没有依据的结论有价值得多。我们也一直把系统定位为”辅助建议”——最终判断权永远在研究者手里，模型不能代替实验，也不能代替同行评议。</p>
 <h2 id="二、为什么还需要一个桌面客户端"><a href="#二、为什么还需要一个桌面客户端" class="headerlink" title="二、为什么还需要一个桌面客户端"></a>二、为什么还需要一个桌面客户端</h2><p>网页工作台适合看长报告、管课题、做数据分析和作图，但它有天然的限制：用户要反复打开浏览器，输入文件需要先上传，离线和本地文件的体验不够顺。</p>
-<p>桌面客户端”小研 Companion”解决的正是这些”最后一公里”的问题：</p>
-<ul>
-<li>启动即用，登录状态和订阅权益在网页与客户端之间保持一致；</li>
-<li>可以直接拖入本地的数据文件，支持表格和结构化输入，并给出格式错误的明确提示；</li>
-<li>任务状态、对话记录和进度有持续的本地展示，网络不稳定时可以重试而不是整页崩掉；</li>
-<li>与网页端使用同一套平台能力和模型选择，不需要用户自己配置接口密钥。</li>
-</ul>
-<p>做客户端的过程也让我意识到，桌面端不是”把网页包一层壳”那么简单。安装、升级、系统权限、本地文件读取、崩溃恢复、不同分辨率的高分屏适配，每一项都要重新处理。</p>
-<h2 id="三、交付物也要像科研一样可复核"><a href="#三、交付物也要像科研一样可复核" class="headerlink" title="三、交付物也要像科研一样可复核"></a>三、交付物也要像科研一样可复核</h2><p>后来我们给研究结果加上了导出能力：可以把一次研究过程打包成文档，里面不只有最终的叙述，还有引用格式、证据审计、检索协议、数据表格和图表文件，并附带一份文件校验清单。</p>
+<p>桌面客户端”小研 Companion”解决的正是这些”最后一公里”的问题。启动即用，登录状态和订阅权益在网页与客户端之间保持一致；可以直接拖入本地的数据文件，支持表格和结构化输入，并给出格式错误的明确提示；任务状态、对话记录和进度有持续的本地展示，网络不稳定时可以重试而不是整页崩掉；与网页端使用同一套平台能力和模型选择，不需要用户自己配置接口密钥。</p>
+<p><img   src="/images/daitanyu/04-xq-app.jpg"  alt="小研 Companion 桌面客户端"></p>
+<p><em>图：小研 Companion 的桌面界面。左侧是对话、课题、文献、数据、作图、写作和工具入口；未登录时主区域只保留一个明确的登录入口，并说明登录后桌面端与网页端的额度会同步。</em></p>
+<p>做客户端的过程也让我意识到，桌面端不是”把网页包一层壳”那么简单。安装、升级、系统权限、本地文件读取、崩溃恢复、不同分辨率的高分屏适配，每一项都要重新处理。最典型的是更新：用户不会专门去官网看有没有新版本，客户端必须自己检查更新、下载、校验并替换文件；而替换过程中如果遇到文件占用或更新卡住，还要能回退到旧版本，否则一个”更新失败”就会把用户挡在软件外面。</p>
+<h2 id="三、结果要能算、能看、能导出"><a href="#三、结果要能算、能看、能导出" class="headerlink" title="三、结果要能算、能看、能导出"></a>三、结果要能算、能看、能导出</h2><p>科研工具的另一半是”算出来的东西能不能用”。</p>
+<p>小研里的分析任务不是只返回一段总结，而是会尽量给出结构化的结果：样本数、基因数、显著上调&#x2F;下调的数量、检验不适用的项、主成分解释率，以及配套的图表。这样做的目的是让用户能核对——数字对不对、图是怎么画的、哪些点在阈值之外、哪些结论其实不显著，都应该能自己看懂。</p>
+<p><img   src="/images/daitanyu/04-xq-results.jpg"  alt="小研的计算结果面板"></p>
+<p><em>图：一次真实计算的结果面板。除了差异表达火山图和 PCA，还把样本数、显著上&#x2F;下调数量、检验不适用基因数等关键口径列在顶部，并提供 JSON、Markdown、CSV 三种导出方式。</em></p>
+<p><img   src="/images/daitanyu/04-xq-figure.jpg"  alt="小研生成的科研图表产物"></p>
+<p><em>图：工作台里由分析流程生成的对照图：第一性原理形成能与实验光致发光强度的关系。图表连同原始数据一起打包在交付物里，而不是只留一张截图。</em></p>
+<p>我特别喜欢”检验不适用基因数”这个指标。很多工具会把它藏起来，只展示显著的那几个点；但科研里，<strong>没有通过检验的数据和显著的结果同样重要</strong>。一个诚实的结果页，应该让人看到全貌，而不是只看到结论最漂亮的那一角。</p>
+<h2 id="四、交付物也要像科研一样可复核"><a href="#四、交付物也要像科研一样可复核" class="headerlink" title="四、交付物也要像科研一样可复核"></a>四、交付物也要像科研一样可复核</h2><p>后来我们给研究结果加上了导出能力：可以把一次研究过程打包成文档，里面不只有最终的叙述，还有引用格式、证据审计、检索协议、数据表格和图表文件，并附带一份文件校验清单。</p>
 <p>这样做有两个考虑。第一，科研工作需要交给导师、合作者或期刊，单独一段文字是不够的；第二，导出本身就是一次”自检”——如果某个结论找不到对应的证据，打包过程会把这个问题暴露出来。</p>
 <p>同时，导出做了严格的权限隔离：只有创建这项结果的用户本人可以访问，未登录、来源不明或不属于自己的记录统一当作不存在处理。不是自己的东西，连”是否存在”都不应该被透露。</p>
-<h2 id="四、发布工程：一次小版本更新的背后"><a href="#四、发布工程：一次小版本更新的背后" class="headerlink" title="四、发布工程：一次小版本更新的背后"></a>四、发布工程：一次小版本更新的背后</h2><p>我自己都没有想到，后面占用时间最多的竟然是”发布”这件事。</p>
+<h2 id="五、发布工程：一次小版本更新的背后"><a href="#五、发布工程：一次小版本更新的背后" class="headerlink" title="五、发布工程：一次小版本更新的背后"></a>五、发布工程：一次小版本更新的背后</h2><p>我自己都没有想到，后面占用时间最多的竟然是”发布”这件事。</p>
 <p>客户端要提供给用户下载，需要维护安装包、压缩包、版本清单和校验信息；网页和客户端共用一套版本语义，旧版本要能被新版本正确替换，下载链接不能指向错误的文件。有一次我们犯了个很低级的错误：新版本的安装包覆盖了旧版本固定文件名的产物，导致历史下载链接指向了错误的内容。后来才改成每次发布写独立文件名，再用一个稳定入口指向最新版。</p>
-<p>还有几类问题是迭代中慢慢修掉的：</p>
-<ul>
-<li>样式里的颜色变量和字号类名冲突，导致某些文字在浅色主题下几乎看不见；</li>
-<li>实时任务事件和本地创建的记录重复插入，同一个任务出现两次；</li>
-<li>用户输入格式不规范时，先给出宽口径提示，再统一转换成标准格式提交；</li>
-<li>页面里同时弹出多个错误提示，用户不知道该看哪一个，于是改成按来源归属，并且只保留当前操作相关的那一条。</li>
-</ul>
+<p>还有几类问题是迭代中慢慢修掉的：样式里的颜色变量和字号类名冲突，导致某些文字在浅色主题下几乎看不见；实时任务事件和本地创建的记录重复插入，同一个任务出现两次；用户输入格式不规范时，先给出宽口径提示，再统一转换成标准格式提交；页面里同时弹出多个错误提示，用户不知道该看哪一个，于是改成按来源归属，并且只保留当前操作相关的那一条。</p>
 <p>这些细节不写进产品介绍，但它们决定了用户敢不敢把自己的研究数据交给这个工具。</p>
-<h2 id="五、付费与信任是同一件事"><a href="#五、付费与信任是同一件事" class="headerlink" title="五、付费与信任是同一件事"></a>五、付费与信任是同一件事</h2><p>小研有订阅方案。做收费功能时，我们讨论了很久”什么情况下应该退款”。最后定下来的规则比想象中严格：如果因为系统没有找到足够的证据而无法产出深度结果，或者因为上游繁忙、预算耗尽、服务异常导致研究失败，费用应该退回；退款失败也要有持久化的补偿机制，而不是让用户去联系客服。</p>
+<h2 id="六、付费与信任是同一件事"><a href="#六、付费与信任是同一件事" class="headerlink" title="六、付费与信任是同一件事"></a>六、付费与信任是同一件事</h2><p>小研有订阅方案。做收费功能时，我们讨论了很久”什么情况下应该退款”。最后定下来的规则比想象中严格：如果因为系统没有找到足够的证据而无法产出深度结果，或者因为上游繁忙、预算耗尽、服务异常导致研究失败，费用应该退回；退款失败也要有持久化的补偿机制，而不是让用户去联系客服。</p>
 <p>听上去这是”少赚钱”，但我一直觉得，科研工具卖的是信任。用户愿意付费，是因为相信这个工具会在关键时候诚实；如果系统收了钱却没有交付，或者出了问题装作没发生，那订阅就只是一次性的交易。</p>
-<h2 id="六、写在最后"><a href="#六、写在最后" class="headerlink" title="六、写在最后"></a>六、写在最后</h2><p>小研还在不断迭代。和很多 AI 产品相比，它的界面并不炫酷，功能列表也不算长，但它有一条自己的线：<strong>每一个输出都要能追溯到证据，每一个失败都要有明确的状态，每一次交付都要能被复核。</strong></p>
+<h2 id="七、写在最后"><a href="#七、写在最后" class="headerlink" title="七、写在最后"></a>七、写在最后</h2><p>小研还在不断迭代。和很多 AI 产品相比，它的界面并不炫酷，功能列表也不算长，但它有一条自己的线：<strong>每一个输出都要能追溯到证据，每一个失败都要有明确的状态，每一次交付都要能被复核。</strong></p>
 <p>AI for Science 是一个很容易让人兴奋的词，但落到产品上，可能就是一些很朴素的选择：不知道就说不知道，证据不够就提示局限，用户的文件不随便发出去，收了费用就要对结果负责。把这些事情做好，可能比再加一个看起来很酷的功能更重要。</p>
 
                     
@@ -727,7 +724,7 @@
             <div class="pc-post-toc right-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%A7%91%E7%A0%94%E5%9C%BA%E6%99%AF%E7%9A%84%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%88%99%E6%98%AF%E5%85%8B%E5%88%B6"><span class="nav-number">1.</span> <span class="nav-text">一、科研场景的第一原则是克制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E9%9C%80%E8%A6%81%E4%B8%80%E4%B8%AA%E6%A1%8C%E9%9D%A2%E5%AE%A2%E6%88%B7%E7%AB%AF"><span class="nav-number">2.</span> <span class="nav-text">二、为什么还需要一个桌面客户端</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BA%A4%E4%BB%98%E7%89%A9%E4%B9%9F%E8%A6%81%E5%83%8F%E7%A7%91%E7%A0%94%E4%B8%80%E6%A0%B7%E5%8F%AF%E5%A4%8D%E6%A0%B8"><span class="nav-number">3.</span> <span class="nav-text">三、交付物也要像科研一样可复核</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B%EF%BC%9A%E4%B8%80%E6%AC%A1%E5%B0%8F%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E7%9A%84%E8%83%8C%E5%90%8E"><span class="nav-number">4.</span> <span class="nav-text">四、发布工程：一次小版本更新的背后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BB%98%E8%B4%B9%E4%B8%8E%E4%BF%A1%E4%BB%BB%E6%98%AF%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="nav-number">5.</span> <span class="nav-text">五、付费与信任是同一件事</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">6.</span> <span class="nav-text">六、写在最后</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%A7%91%E7%A0%94%E5%9C%BA%E6%99%AF%E7%9A%84%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%88%99%E6%98%AF%E5%85%8B%E5%88%B6"><span class="nav-number">1.</span> <span class="nav-text">一、科研场景的第一原则是克制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E9%9C%80%E8%A6%81%E4%B8%80%E4%B8%AA%E6%A1%8C%E9%9D%A2%E5%AE%A2%E6%88%B7%E7%AB%AF"><span class="nav-number">2.</span> <span class="nav-text">二、为什么还需要一个桌面客户端</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%BB%93%E6%9E%9C%E8%A6%81%E8%83%BD%E7%AE%97%E3%80%81%E8%83%BD%E7%9C%8B%E3%80%81%E8%83%BD%E5%AF%BC%E5%87%BA"><span class="nav-number">3.</span> <span class="nav-text">三、结果要能算、能看、能导出</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BA%A4%E4%BB%98%E7%89%A9%E4%B9%9F%E8%A6%81%E5%83%8F%E7%A7%91%E7%A0%94%E4%B8%80%E6%A0%B7%E5%8F%AF%E5%A4%8D%E6%A0%B8"><span class="nav-number">4.</span> <span class="nav-text">四、交付物也要像科研一样可复核</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B%EF%BC%9A%E4%B8%80%E6%AC%A1%E5%B0%8F%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E7%9A%84%E8%83%8C%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、发布工程：一次小版本更新的背后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%BB%98%E8%B4%B9%E4%B8%8E%E4%BF%A1%E4%BB%BB%E6%98%AF%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="nav-number">6.</span> <span class="nav-text">六、付费与信任是同一件事</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">七、写在最后</span></a></li></ol>
     </div>
 </div>
 
@@ -762,7 +759,7 @@
             
                 <span class="count-item border-box word">
                     <span class="item-type border-box">总字数</span>
-                    <span class="item-value border-box word">223.2k</span>
+                    <span class="item-value border-box word">227.1k</span>
                 </span>
             
 
@@ -945,7 +942,7 @@
             <div class="tablet-post-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%A7%91%E7%A0%94%E5%9C%BA%E6%99%AF%E7%9A%84%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%88%99%E6%98%AF%E5%85%8B%E5%88%B6"><span class="nav-number">1.</span> <span class="nav-text">一、科研场景的第一原则是克制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E9%9C%80%E8%A6%81%E4%B8%80%E4%B8%AA%E6%A1%8C%E9%9D%A2%E5%AE%A2%E6%88%B7%E7%AB%AF"><span class="nav-number">2.</span> <span class="nav-text">二、为什么还需要一个桌面客户端</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BA%A4%E4%BB%98%E7%89%A9%E4%B9%9F%E8%A6%81%E5%83%8F%E7%A7%91%E7%A0%94%E4%B8%80%E6%A0%B7%E5%8F%AF%E5%A4%8D%E6%A0%B8"><span class="nav-number">3.</span> <span class="nav-text">三、交付物也要像科研一样可复核</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B%EF%BC%9A%E4%B8%80%E6%AC%A1%E5%B0%8F%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E7%9A%84%E8%83%8C%E5%90%8E"><span class="nav-number">4.</span> <span class="nav-text">四、发布工程：一次小版本更新的背后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BB%98%E8%B4%B9%E4%B8%8E%E4%BF%A1%E4%BB%BB%E6%98%AF%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="nav-number">5.</span> <span class="nav-text">五、付费与信任是同一件事</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">6.</span> <span class="nav-text">六、写在最后</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%A7%91%E7%A0%94%E5%9C%BA%E6%99%AF%E7%9A%84%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%88%99%E6%98%AF%E5%85%8B%E5%88%B6"><span class="nav-number">1.</span> <span class="nav-text">一、科研场景的第一原则是克制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E9%9C%80%E8%A6%81%E4%B8%80%E4%B8%AA%E6%A1%8C%E9%9D%A2%E5%AE%A2%E6%88%B7%E7%AB%AF"><span class="nav-number">2.</span> <span class="nav-text">二、为什么还需要一个桌面客户端</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%BB%93%E6%9E%9C%E8%A6%81%E8%83%BD%E7%AE%97%E3%80%81%E8%83%BD%E7%9C%8B%E3%80%81%E8%83%BD%E5%AF%BC%E5%87%BA"><span class="nav-number">3.</span> <span class="nav-text">三、结果要能算、能看、能导出</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BA%A4%E4%BB%98%E7%89%A9%E4%B9%9F%E8%A6%81%E5%83%8F%E7%A7%91%E7%A0%94%E4%B8%80%E6%A0%B7%E5%8F%AF%E5%A4%8D%E6%A0%B8"><span class="nav-number">4.</span> <span class="nav-text">四、交付物也要像科研一样可复核</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B%EF%BC%9A%E4%B8%80%E6%AC%A1%E5%B0%8F%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E7%9A%84%E8%83%8C%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">五、发布工程：一次小版本更新的背后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%BB%98%E8%B4%B9%E4%B8%8E%E4%BF%A1%E4%BB%BB%E6%98%AF%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="nav-number">6.</span> <span class="nav-text">六、付费与信任是同一件事</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">七、写在最后</span></a></li></ol>
     </div>
 </div>
 
